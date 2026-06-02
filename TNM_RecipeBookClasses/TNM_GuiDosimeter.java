@@ -15,7 +15,7 @@ public class TNM_GuiDosimeter extends GuiContainer {
         super(new Container() {
             @Override
             public boolean isUsableByPlayer(EntityPlayer var1) {
-               return true;
+                return true;
             }
         });
         this.xSize = 102;
@@ -46,9 +46,9 @@ public class TNM_GuiDosimeter extends GuiContainer {
 
         // Color code: green < 10, yellow < 50, red otherwise
         int color = 0x00FF00;
-        if (dosage >= 10 && dosage < 50) color = 0xFFFF00;
-        else if (dosage >= 100) color = 0xFF0000;
+        if (dosage >= 100 && dosage < 1000) color = 0xF75605;
+        else if (dosage >= 1000) color = 0xFF0000;
 
-        fontRenderer.drawString(text, textX, textY, color);
+        fontRenderer.drawString(text, textX + 2, textY, color);
     }
 }

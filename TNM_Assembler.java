@@ -74,14 +74,14 @@ public class TNM_Assembler extends BlockContainer{
 
         if(!world.multiplayerWorld) {
             TNM_TileEntityAssembler warheadte = (TNM_TileEntityAssembler)world.getBlockTileEntity(x, y, z);
-            TNM_SoundHelper.playBlockSound(world, x, y, z, "button19.wav", 1.0F);
+            TNM_SoundHelper.playBlockSound(world, x, y, z, "button19.wav", 1.0F, false);
             ModLoader.OpenGUI(player, new TNM_GuiAssembler(player.inventory, warheadte));
             return true;
         } else {
             // Multiplayer: request GUI open, server will sync TileEntity
             ModLoader.OpenGUI(player, new TNM_GuiAssembler(player.inventory,
             (TNM_TileEntityAssembler) world.getBlockTileEntity(x, y, z)));
-            TNM_SoundHelper.playBlockSound(world, x, y, z, "button19.wav", 1.0F);
+            TNM_SoundHelper.playBlockSound(world, x, y, z, "button19.wav", 1.0F, false);
             return true;
         }
 

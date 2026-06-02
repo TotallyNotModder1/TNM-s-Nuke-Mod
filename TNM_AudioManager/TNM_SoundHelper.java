@@ -72,7 +72,7 @@ public class TNM_SoundHelper {
         sys.play(sourceName);
     }
 
-    public static void playBlockSound(World world, int x, int y, int z, String filename, float baseVolume) {
+    public static void playBlockSound(World world, int x, int y, int z, String filename, float baseVolume, boolean loop) {
         SoundSystem sys = getSoundSystem();
         if (sys == null) return;
     
@@ -87,12 +87,39 @@ public class TNM_SoundHelper {
     
         // Create the source at block coordinates
         sys.newSource(
-            false, sourceName, url, filename, false,
+            false, sourceName, url, filename, loop,
             (float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F, // center of block
             2, 16.0F
         );
     
         // Apply global volume scaling
+        float globalVol = ModLoader.getMinecraftInstance().gameSettings.soundVolume;
+        sys.setVolume(sourceName, baseVolume * globalVol);
+    
+        sys.play(sourceName);
+    }
+
+    public static void playGlobalSound(String filename, float baseVolume, boolean loop) {
+        SoundSystem sys = getSoundSystem();
+        if (sys == null) return;
+    
+        URL url = TNM_SoundHelper.class.getClassLoader().getResource("NukeTex/sounds/" + filename);
+        if (url == null) {
+            System.out.println("Missing sound: " + filename);
+            return;
+        }
+    
+        // Unique source name so multiple global sounds don’t overwrite each other
+        String sourceName = "TNM_Global_" + filename + "_" + System.nanoTime();
+    
+        // Create a non‑positional source (x,y,z = 0,0,0 and attenuation = 0 disables 3D)
+        sys.newSource(
+            false, sourceName, url, filename, loop,
+            0f, 0f, 0f,
+            0, 0f
+        );
+    
+        // Apply master volume scaling
         float globalVol = ModLoader.getMinecraftInstance().gameSettings.soundVolume;
         sys.setVolume(sourceName, baseVolume * globalVol);
     

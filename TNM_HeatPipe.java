@@ -8,7 +8,8 @@ public class TNM_HeatPipe extends BlockContainer{
     public TNM_HeatPipe(int id, Material material, int index){
         super(id, material);
         this.blockIndexInTexture = index;
-    }
+        this.setLightOpacity(0);
+    } 
 
     @Override
     public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {

@@ -2,6 +2,8 @@ package net.minecraft.src;
 
 import java.io.File;
 import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -21,6 +23,7 @@ import TNM_MiniNuke.TNM_MininukeEntity;
 import TNM_MiniNuke.TNM_WheatNukePrimed;
 import TNM_PlasmaExplosion.TNM_PlasmaExplosion;
 import TNM_RecipeBookClasses.TNM_Dosimeter;
+import TNM_RecipeBookClasses.TNM_NuclearLemonade;
 import TNM_RecipeBookClasses.TNM_RecipeBookItem;
 import TNM_RegularNukeExplosion.TNM_BaseCloudHandler;
 import TNM_RegularNukeExplosion.TNM_BurnWaveHandler;
@@ -132,6 +135,7 @@ public class mod_NukeModMain extends BaseMod {
     public static int recipebooktex = ModLoader.addOverride("/gui/items.png", "NukeTex/recipebook.png");
     public static int geigertex = ModLoader.addOverride("/gui/items.png", "NukeTex/geigercounter.png");
     public static int dosimetertex = ModLoader.addOverride("/gui/items.png", "NukeTex/dosimetertex.png");
+    public static int lemonadetex = ModLoader.addOverride("/gui/items.png", "NukeTex/nuclearlemonade.png");
 
     //---------------------------------------------------------------------------------block declarations---------------------------------------------------------------------------------//
     public static Block BlockNuke = new TNM_NukeBlock(getBlockIdFor("NukeTest", 115)
@@ -286,7 +290,8 @@ public class mod_NukeModMain extends BaseMod {
     public static Item geigercounter = new Item(getItemIdFor("GeigerCounter",150)).setMaxStackSize(1).setIconIndex(geigertex).setItemName("Geiger Counter");
 
     //nonstatic items
-    public Item DosimeterItem;
+    public Item DosimeterItem; //id 151
+    public Item NuclearLemonade; //id 152
 
 
     //---------------------------------------------------------------------------------armor declarations---------------------------------------------------------------------------------//
@@ -347,6 +352,9 @@ public class mod_NukeModMain extends BaseMod {
 
         //nonstatic items
         DosimeterItem = new TNM_Dosimeter(getItemIdFor("Dosimeter",151), this.radiationManager).setIconIndex(dosimetertex).setItemName("Dosimeter");
+
+        //radiation test item
+        NuclearLemonade = new TNM_NuclearLemonade(getItemIdFor("NuclearLemonade",152), this.radiationManager).setIconIndex(lemonadetex).setItemName("Nuclear Lemonade");
 
         //block registry
         ModLoader.RegisterBlock(BlockNuke);
@@ -431,6 +439,7 @@ public class mod_NukeModMain extends BaseMod {
         ModLoader.AddName(RecipeBook, "Nuclear Recipe Book");
         ModLoader.AddName(geigercounter, "Geiger Counter");
         ModLoader.AddName(DosimeterItem, "Dosimeter");
+        ModLoader.AddName(NuclearLemonade, "Nuclear Lemonade");
         
 
         //Armor Name Registry
@@ -801,6 +810,8 @@ public class mod_NukeModMain extends BaseMod {
         config.save();
     }
 
+
+    //handles various things, absolute clusterfuck
     public boolean OnTickInGame(Minecraft mc) {
         EntityPlayer player = mc.thePlayer;
 
@@ -843,13 +854,16 @@ public class mod_NukeModMain extends BaseMod {
             GL11.glEnable(GL11.GL_DEPTH_TEST);
         }
 
+        List<Object> entities = new ArrayList<Object>(mc.theWorld.loadedEntityList);
+        List<EntityPlayer> toKill = new ArrayList<EntityPlayer>();
+
         //radiation logic
-        for (Object o : mc.theWorld.loadedEntityList) {
+        for (Object o : entities) {
             if (o instanceof EntityLiving) {
                 EntityLiving living = (EntityLiving) o;
                 double current = this.radiationManager.getRadiationLevel(living);
 
-                // Block under feet
+                // Block under feet, will increase x and z range to prevent avoiding block radiation by crouching to edge
                 int bx = (int)Math.floor(living.posX);
                 int by = (int)Math.floor(living.posY - 2);
                 int bz = (int)Math.floor(living.posZ);
@@ -858,9 +872,10 @@ public class mod_NukeModMain extends BaseMod {
                 Block block = Block.blocksList[blockId];
                 Random rand = mc.theWorld.rand;
 
-                //block radiation
+                //environmental radiation
                 if (mc.theWorld.getWorldTime() % 10 * rand.nextInt(5) == 0) {
                     if (block instanceof TNM_Trinitite && ((TNM_Trinitite)block).irradiated) {
+                        //player radiation
                         if (living instanceof EntityPlayer) {
                             EntityPlayer p = (EntityPlayer) living;
                     
@@ -880,39 +895,67 @@ public class mod_NukeModMain extends BaseMod {
                             }
                     
                             ItemStack helmet = armor[3];
-    
+                            int roll = rand.nextInt(50);
+
+                            //block radiation
                             if (fullHazmat && helmet != null) {
                                 int max = helmet.getMaxDamage();
-                                if (helmet.getItemDamage() < max - 1) {
+                                if (helmet.getItemDamage() < max - 1 && roll > 20) {
                                     helmet.damageItem(1, p);
-                                    if (hasGeiger) TNM_SoundHelper.playEntitySound(p, "geiger2.wav", 0.6F);
-                                } else {
+                                    if (hasGeiger) TNM_SoundHelper.playGlobalSound("geiger2.wav", 0.6F, false);
+                                } else if (roll > 20){
                                     helmet.setItemDamage(max - 1);
                                     radiationManager.setRadiationLevel(p, current + 0.1);
-                                    if (hasGeiger) TNM_SoundHelper.playEntitySound(p, "geiger3.wav", 0.6F);
+                                    if (hasGeiger) TNM_SoundHelper.playGlobalSound("geiger3.wav", 0.6F, false);
                                 }
-                            } else {
+                            } else if (roll > 20){
                                 radiationManager.setRadiationLevel(p, current + 0.1);
-                                if (hasGeiger) TNM_SoundHelper.playEntitySound(p, "geiger3.wav", 0.6F);
+                                if (hasGeiger) TNM_SoundHelper.playGlobalSound("geiger3.wav", 0.6F, false);
                             }
+
                         } else {
                             // Non‑player entities
-                            radiationManager.setRadiationLevel(living, current + 0.1);
+                            //this is where mob mutation would be handled
+                            //living.attackEntityFrom(null, 1);
                         }
                     }
                 }
 
-                //damage / future poisoning logic
-                if (current > 100){
-                    if (mc.theWorld.getWorldTime() % 200 == 0) {
-                        //insert unique radiation sickness logic
+                if (living instanceof EntityPlayer) {
+                    EntityPlayer p = (EntityPlayer) living;
+        
+                    // lethal radiation: mark for kill
+                    if (current > 3000 && !p.isDead) {
+                        toKill.add(p);
+                    }
+                }
+
+                //damage / poisoning logic (players only)
+                if (living instanceof EntityPlayer){
+                    EntityPlayer p = (EntityPlayer) living;
+                    if (current > 100 && current < 200){
+                        if (mc.theWorld.getWorldTime() % 40 == 0) {
+                            if (p.health > 17){
+                                p.heal(-1);
+                            }
+                        }
+                    } else if (current > 200 && current < 1000){
+                        if (mc.theWorld.getWorldTime() % 10 + rand.nextInt(5) == 0) {
+                            if (p.health > 8){
+                                p.heal(-1);
+                            }
+                        }
+                    } else if (current > 1000 && current < 3000){
+                        if (mc.theWorld.getWorldTime() % 40 == 0) {
+                            p.attackEntityFrom(null, 1);
+                        }
                     }
                 }
 
                 
-                //contamination decay
+                //dosage decay
                 if (mc.theWorld.getWorldTime() % 500 == 0) {
-                    if (current > 0){
+                    if (current > 0 && rand.nextInt(10) == 1){
                         this.radiationManager.setRadiationLevel(living, current - 0.1);
                     }
                     if (current < 0){
@@ -922,6 +965,15 @@ public class mod_NukeModMain extends BaseMod {
             }
         }
 
+        // lethal radiation trigger
+        for (EntityPlayer p : toKill) {
+            p.health = 1;
+            p.attackEntityFrom(null, 10);
+            radiationManager.clear(p); // safe now, not inside iterator
+            System.out.println("Radiation cleared for " + p.username);
+        }
+
+        //saving and loading radiation values
         if (mc.theWorld != null && mc.thePlayer != null && !hasRadiationLoaded && !(mc.currentScreen instanceof GuiIngameMenu)) {
             this.radiationManager.loadRadiation(mc.theWorld);
             hasRadiationLoaded = true;

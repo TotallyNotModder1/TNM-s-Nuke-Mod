@@ -50,7 +50,7 @@ public class TNM_FalloutWeather extends Entity{
         super.onUpdate();
         ++ticktrack;
         int radius = 256;
-    
+
         // activate only after set ticks
         if (ticktrack >= 300) {
             // Every 30 ticks (1.5 seconds), try to place fallout
@@ -124,39 +124,22 @@ public class TNM_FalloutWeather extends Entity{
                         }
                     }
 
-                    //radiation and geiger
-					ItemStack[] armor = player.inventory.armorInventory;
-					ItemStack[] inventory = player.inventory.mainInventory;
 
-                    int radroll = rand.nextInt(50);
 
-                    boolean hasGeiger = false;
-					for (ItemStack stack : inventory) {
-						if (stack != null && stack.getItem() == mod_NukeModMain.geigercounter) {
-							hasGeiger = true;
-							break;
-						}
-					}
-
-                    if (hasGeiger && radroll == 1) TNM_SoundHelper.playEntitySound(player, "geiger3.wav", 0.6F);
-
-                    /* ambient sounds work in progress...
-
-                    if (ticktrack % 10 == 0){
+                    if (ticktrack % 40 == 0){
                         int ambientroll = rand.nextInt(100);
 
                         if (ambientroll == 1){
-                            TNM_SoundHelper.playEntitySound(player, "wind_hit1.wav", 0.6F);
+                            TNM_SoundHelper.playGlobalSound("wind_hit1.wav", 0.6F, false);
                         }
-                        if (ambientroll == 2){
-                            TNM_SoundHelper.playEntitySound(player, "wind_snippet3.wav", 0.6F);
+                        if (ambientroll == 50){
+                            TNM_SoundHelper.playGlobalSound("wind_snippet3.wav", 0.6F, false);
                         }
-                        if (ambientroll == 3){
-                            TNM_SoundHelper.playEntitySound(player, "wind_snippet4.wav", 0.6F);
+                        if (ambientroll == 100){
+                            TNM_SoundHelper.playGlobalSound("wind_snippet4.wav", 0.6F, false);
                         }
                     }
 
-                    */
                 }
             }
         }

@@ -183,7 +183,7 @@ public class TNM_TileEntityAssembler extends TileEntity implements IInventory {
 		--uses;
 		onInventoryChanged();
 
-		TNM_SoundHelper.playBlockSound(worldObj, xCoord, yCoord, zCoord, "craft.wav", 1.0F);
+		TNM_SoundHelper.playBlockSound(worldObj, xCoord, yCoord, zCoord, "craft.wav", 1.0F, false);
 	}
 
 	private void consumeFuel() {

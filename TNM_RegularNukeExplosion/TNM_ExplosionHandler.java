@@ -86,7 +86,7 @@ public class TNM_ExplosionHandler extends Entity{
 
 
             if (tickCounter == 300){
-                worldObj.entityJoinedWorld(fallout); // work in progress
+                worldObj.entityJoinedWorld(fallout);
             }
 
 

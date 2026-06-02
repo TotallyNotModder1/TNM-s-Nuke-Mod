@@ -174,6 +174,7 @@ public class TNM_MHeadHandler extends Entity{
             );
         }
 
+        /* 
         if (ticksExisted >= 30 * Math.sqrt(sizemultiplier)){
             int samplesD = (int) (2 * Math.sqrt(sizemultiplier)); // number of particles per tick
             double RD = 8.0 * Math.sqrt(sizemultiplier);   // major radius
@@ -225,7 +226,8 @@ public class TNM_MHeadHandler extends Entity{
                 );
             }
         }
-
+        */
+    
         if (ticksExisted >= 680 * Math.sqrt(sizemultiplier)){
             this.setEntityDead();
         }

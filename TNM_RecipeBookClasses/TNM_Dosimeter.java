@@ -28,8 +28,8 @@ public class TNM_Dosimeter extends Item {
         if (!world.multiplayerWorld) {
             ModLoader.OpenGUI(player, new TNM_GuiDosimeter(player, manager));
         }
-        TNM_SoundHelper.playEntitySound(player, "zoom.wav", 1.0F);
+        TNM_SoundHelper.playGlobalSound("zoom.wav", 1.0F, false);
 
-        return stack; // item was successfully used
+        return stack;
     }
 }

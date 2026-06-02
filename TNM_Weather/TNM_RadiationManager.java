@@ -5,8 +5,9 @@ import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.util.ArrayList;
 import java.util.HashMap;
-
+import java.util.List;
 import java.util.Map;
 
 import net.minecraft.client.Minecraft;
@@ -26,6 +27,7 @@ import java.lang.reflect.Method;
 
 public class TNM_RadiationManager {
     private final Map<String, Double> radiationLevels = new HashMap<String, Double>();
+    
 
 
     // Helper to get a reliable unique key string for any Living Entity
@@ -78,7 +80,7 @@ public class TNM_RadiationManager {
             CompressedStreamTools.writeGzippedCompoundToOutputStream(root, fos);
             fos.close();
             System.out.println("Radiation data saved to " + file.getAbsolutePath());
-        } catch (Exception e) {
+        } catch (Exception e) { 
             e.printStackTrace();
         }
     }
