@@ -3,10 +3,11 @@ package net.minecraft.src;
 import java.util.Random;
 
 import TNM_AudioManager.TNM_SoundHelper;
+import forge.ITextureProvider;
 
 
 
-public class TNM_Assembler extends BlockContainer{
+public class TNM_Assembler extends BlockContainer implements ITextureProvider{
     private Random random = new Random();
     private int Side1;
     private int Side2;
@@ -94,6 +95,11 @@ public class TNM_Assembler extends BlockContainer{
     @Override
     protected TileEntity getBlockEntity() {
         return new TNM_TileEntityAssembler();
+    }
+
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
     }
 
 }

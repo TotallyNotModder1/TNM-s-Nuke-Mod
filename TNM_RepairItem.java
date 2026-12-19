@@ -1,12 +1,15 @@
 package net.minecraft.src;
 
-public class TNM_RepairItem extends Item{
+import forge.ITextureProvider;
+
+public class TNM_RepairItem extends Item implements ITextureProvider{
     public boolean isfilter;
 
     public TNM_RepairItem(int id, boolean IsFilter, int Uses){
         super(id);
         this.isfilter = IsFilter;
         this.setMaxDamage(Uses);
+
     }
 
     @Override
@@ -38,6 +41,11 @@ public class TNM_RepairItem extends Item{
             }
         }
         return stack; // nothing repaired
+    }
+
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/items.png";
     }
     
 }

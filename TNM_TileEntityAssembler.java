@@ -4,11 +4,15 @@ import TNM_AudioManager.TNM_SoundHelper;
 
 public class TNM_TileEntityAssembler extends TileEntity implements IInventory {
 	public ItemStack[] AssemblyContents = new ItemStack[19];
-	public int maxuses = 1000;
+	public int maxuses = 128;
 	public int uses = 0;
-	private	int cooldown = 0;
+	public	int cooldown = 0; //ignore for now, for gui stuff
+	public boolean cooling;
+
+	private int furnacecooldown = 0;
 	public boolean IsnextTocable;
 	public boolean IsnextoToReactor;
+	public boolean ValidRecipe; //ignore for now, for gui stuff
 
 	@Override
 	public int getSizeInventory() {
@@ -113,18 +117,31 @@ public class TNM_TileEntityAssembler extends TileEntity implements IInventory {
 		TNM_TileEntityHeatPipe cable = getAdjacentPipe(); 
 
 		consumeFuel();
+		-- cooldown;
 
-		++cooldown;
-
-		if (cooldown > 200){
+		if (cooldown <= 0){
 			cooldown = 0;
 		}
 
+		//sparks
+		if (cooldown < 120 && cooldown > 90){
+			worldObj.spawnParticle("lava", xCoord + 0.5, yCoord + 1, zCoord + 0.5, 0.0D, 0.0D, 0.0D);
+		}
+
+		if (cooldown > 0){
+			cooling = true;
+		} else {
+			cooling = false;
+		}
+
 		if (isAdjacentTo(Block.stoneOvenActive.blockID)){
-			if (cooldown == 200){
+			++ furnacecooldown;
+			if (furnacecooldown == 200){
 				++uses;
+				furnacecooldown = 0;
 			}
 		}
+		
 
 		if (uses > maxuses){
 			uses = maxuses;
@@ -132,7 +149,7 @@ public class TNM_TileEntityAssembler extends TileEntity implements IInventory {
 
 		if (reactor != null) {
 			IsnextoToReactor = true;
-			// Example: siphon energy or trigger breeding logic
+			// Example: siphon energy
 			int reactorOutput = reactor.EnergyOutputPerTick;
 			uses += reactorOutput;
 			if (uses > maxuses) {
@@ -153,8 +170,14 @@ public class TNM_TileEntityAssembler extends TileEntity implements IInventory {
 			IsnextoToReactor = false;
 		}
 
+		if (AssemblyContents[15] != null){
+			this.ValidRecipe = true;
+		} else {
+			this.ValidRecipe = false;
+		}
 
-		if (uses > 0) {
+
+		if (uses > 0 && cooldown <= 0) {
 			ItemStack blueprintSlot = AssemblyContents[16];
 			ItemStack result = TNM_AssemblyRecipes.getInstance()
 				.findMatchingRecipe(AssemblyContents, blueprintSlot);
@@ -181,9 +204,15 @@ public class TNM_TileEntityAssembler extends TileEntity implements IInventory {
 			}
 		}
 		--uses;
+		cooldown += 120;
 		onInventoryChanged();
 
 		TNM_SoundHelper.playBlockSound(worldObj, xCoord, yCoord, zCoord, "craft.wav", 1.0F, false);
+	}
+
+
+	public int getCooldownScaled(int pixscale) {
+		return this.cooldown * pixscale / 120;
 	}
 
 	private void consumeFuel() {

@@ -1,8 +1,9 @@
 package net.minecraft.src;
 
 import TNM_MiniNuke.TNM_MininukeEntity;
+import forge.ITextureProvider;
 
-public class TNM_Bazooka extends Item {
+public class TNM_Bazooka extends Item implements ITextureProvider {
 	public TNM_Bazooka(int id) {
 		super(id);
 		this.maxStackSize = 1;
@@ -117,11 +118,16 @@ public class TNM_Bazooka extends Item {
             boolean hasNukes = playerHasFamNukes((EntityPlayer) entity);
 
             if (!hasNukes){
-                this.iconIndex = mod_NukeModMain.Bazookatex;
+                this.iconIndex = 0;
             }
             else if (hasNukes) {
-                this.iconIndex = mod_NukeModMain.BazookatexFamNuke;
+                this.iconIndex = 2;
             }
         }
+    }
+
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/items.png";
     }
 }

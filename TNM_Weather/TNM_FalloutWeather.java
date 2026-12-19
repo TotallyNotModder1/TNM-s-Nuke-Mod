@@ -14,6 +14,7 @@ import net.minecraft.src.mod_NukeModMain;
 
 public class TNM_FalloutWeather extends Entity{
     private int ticktrack;
+    private int setradius;
 
     public TNM_FalloutWeather(World world) {
         super(world);
@@ -22,10 +23,11 @@ public class TNM_FalloutWeather extends Entity{
         this.noClip = true;
     }
 
-    public TNM_FalloutWeather(World world, double x, double y, double z) {
+    public TNM_FalloutWeather(World world, double x, double y, double z, int radius) {
         this(world);
         this.setPosition(x, y, z);
         this.ticktrack = 0;
+        this.setradius = radius;
     }
     
     protected void entityInit() {}
@@ -49,7 +51,7 @@ public class TNM_FalloutWeather extends Entity{
     public void onUpdate() {
         super.onUpdate();
         ++ticktrack;
-        int radius = 256;
+        int radius = setradius;
 
         // activate only after set ticks
         if (ticktrack >= 300) {
@@ -72,10 +74,6 @@ public class TNM_FalloutWeather extends Entity{
                     //place on IGrass
                     if (blockg == mod_NukeModMain.IGrass.blockID){
                         worldObj.setBlockWithNotify(dx, y + 1, dz, mod_NukeModMain.Fallout.blockID);
-                    }
-
-                    if (blockg == Block.leaves.blockID){
-                        worldObj.setBlockWithNotify(dx, y, dz, 0);
                     }
 
                     // Check if exposed to sky and surface is solid
@@ -126,7 +124,7 @@ public class TNM_FalloutWeather extends Entity{
 
 
 
-                    if (ticktrack % 40 == 0){
+                    if (ticktrack % 100 == 0){
                         int ambientroll = rand.nextInt(100);
 
                         if (ambientroll == 1){
@@ -168,10 +166,12 @@ public class TNM_FalloutWeather extends Entity{
     
     public void writeEntityToNBT(NBTTagCompound nbt) {
         nbt.setInteger("ticktrack", this.ticktrack);
+        nbt.setInteger("setradius", this.setradius);
     }
     
     public void readEntityFromNBT(NBTTagCompound nbt) {
         this.ticktrack = nbt.getInteger("ticktrack");
+        this.ticktrack = nbt.getInteger("setradius");
     }
     
     

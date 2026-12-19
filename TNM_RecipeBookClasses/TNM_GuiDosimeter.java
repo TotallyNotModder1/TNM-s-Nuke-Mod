@@ -27,7 +27,7 @@ public class TNM_GuiDosimeter extends GuiContainer {
     @Override
     protected void drawGuiContainerBackgroundLayer(float f) {
         // Bind your dosimeter texture
-        int tex = mc.renderEngine.getTexture("/NukeTex/guidosimeter.png");
+        int tex = mc.renderEngine.getTexture("/NukeTex/GUI/guidosimeter.png");
         mc.renderEngine.bindTexture(tex);
 
         int x = (width - xSize) / 2;

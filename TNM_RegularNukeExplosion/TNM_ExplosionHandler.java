@@ -27,20 +27,19 @@ public class TNM_ExplosionHandler extends Entity{
         double py = worldObj.getHeightValue((int)this.posX, (int)this.posZ);;
         TNM_BaseCloudHandler basecloud1 = new TNM_BaseCloudHandler(worldObj, this.posX, this.posY, this.posZ, true, 65);
         TNM_BaseCloudHandler basecloud2 = new TNM_BaseCloudHandler(worldObj, this.posX, this.posY, this.posZ, false, 65);
-        TNM_ShockwaveHandler Shockwave = new TNM_ShockwaveHandler(worldObj, this.posX, this.posY, this.posZ, 150, false);
+        TNM_ShockwaveHandler Shockwave = new TNM_ShockwaveHandler(worldObj, this.posX, this.posY, this.posZ, 200, false);
         TNM_MHeadHandler MushroomHead = new TNM_MHeadHandler(worldObj, this.posX, this.posY, this.posZ, 1);
         TNM_MHeadHandlerOShell MushroomHeadShell = new TNM_MHeadHandlerOShell(worldObj, this.posX, this.posY, this.posZ, 1, true);
         TNM_StemHandler Stem = new TNM_StemHandler(worldObj, this.posX, py, this.posZ, 1, false);
         TNM_BurnWaveHandler Burnwave = new TNM_BurnWaveHandler(worldObj, this.posX, this.posY, this.posZ, 62);
+        TNM_HeatWaveHandler Heatwave = new TNM_HeatWaveHandler(worldObj, this.posX, this.posY, this.posZ, 260);
         TNM_WilsonCloudHandler Wilson = new TNM_WilsonCloudHandler(worldObj, this.posX, this.posY + 10, this.posZ, 75, false, false);
         TNM_WilsonCloudHandler Wilson2 = new TNM_WilsonCloudHandler(worldObj, this.posX, this.posY + 100, this.posZ, 75, false, true);
         TNM_WilsonCloudHandler Wilson3 = new TNM_WilsonCloudHandler(worldObj, this.posX, this.posY + 90, this.posZ, 95, false, true);
         TNM_EntityCustomFX effect = new TNM_EntityCustomFX(worldObj, posX, posY, posZ,
-        0, 0.2D, 0, 30, 0, 100, 100, 1000);
-        TNM_EntityCustomFX effect2 = new TNM_EntityCustomFX(worldObj, posX, posY + 1, posZ,
-        0, 0.2D, 0, 250, 0, 100, 5, 100);
+        0, 0.2D, 0, 60, 0, 100, 50, 1000);
 
-        TNM_FalloutWeather fallout = new TNM_FalloutWeather(worldObj, this.posX, this.posY, this.posZ);
+        TNM_FalloutWeather fallout = new TNM_FalloutWeather(worldObj, this.posX, this.posY, this.posZ, 256);
 
         ++tickCounter;
     
@@ -49,7 +48,6 @@ public class TNM_ExplosionHandler extends Entity{
             if (tickCounter == 2) {
                 mod_NukeModMain.triggerNukeBlastStep1(worldObj, (int)Math.floor(this.posX), (int)Math.floor(this.posY), (int)Math.floor(this.posZ));
                 worldObj.entityJoinedWorld(effect);
-                worldObj.entityJoinedWorld(effect2);
             }
             if (tickCounter == 20){
                 worldObj.entityJoinedWorld(basecloud1);

@@ -1,6 +1,8 @@
 package net.minecraft.src;
 
-public class TNM_Flask extends Item {
+import forge.ITextureProvider;
+
+public class TNM_Flask extends Item implements ITextureProvider {
     private boolean isFull;
 
     public TNM_Flask(int id, boolean full) {
@@ -73,5 +75,10 @@ public class TNM_Flask extends Item {
 
         // No special case: return unchanged
         return stack;
+    }
+
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/items.png";
     }
 }

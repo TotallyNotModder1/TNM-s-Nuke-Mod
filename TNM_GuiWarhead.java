@@ -19,7 +19,7 @@ public class TNM_GuiWarhead extends GuiContainer {
     
     @Override
     protected void drawGuiContainerBackgroundLayer(float f) {
-        int tex = mc.renderEngine.getTexture("/NukeTex/GuiNuke.png");
+        int tex = mc.renderEngine.getTexture("/NukeTex/GUI/GuiNuke.png");
         mc.renderEngine.bindTexture(tex);
     
         int x = (width - xSize) / 2;

@@ -60,7 +60,7 @@ public class TNM_BurnLoosen {
                                     world.setBlockWithNotify(x + dx, y + dy, z + dz, 0);
                                 
                                     // Spawn a falling burnt log entity one block higher
-                                    EntityFallingSand falling = new EntityFallingSand(
+                                    TNM_EntityFallingSand falling = new TNM_EntityFallingSand(
                                         world,
                                         (double)(x + dx) + 0.5D,
                                         (double)(y + dy + 1) + 0.5D,

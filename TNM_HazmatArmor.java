@@ -2,7 +2,7 @@ package net.minecraft.src;
 
 import forge.IArmorTextureProvider;
 
-public class TNM_HazmatArmor extends ItemArmor implements IArmorTextureProvider {
+public class TNM_HazmatArmor extends TNM_Armor implements IArmorTextureProvider {
 
     public TNM_HazmatArmor(int id, int level, int renderIndex, int slot) {
         super(id, 0, renderIndex, slot);
@@ -17,5 +17,5 @@ public class TNM_HazmatArmor extends ItemArmor implements IArmorTextureProvider 
         // All other pieces use Layer 1
         return "/NukeTex/armor/hazmatsuit_1.png";
     }
-
+    
 }

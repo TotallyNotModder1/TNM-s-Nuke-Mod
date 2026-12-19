@@ -70,36 +70,6 @@ public class TNM_FamNukeMushroomCloud extends Entity{
             samplesB = 6;
         }
 
-    
-        if (ticksExisted < 400){
-            for (int i = 0; i < samplesB; i++) {
-                double theta = rand.nextDouble() * 2.0 * Math.PI; // azimuth
-                double phi   = rand.nextDouble() * Math.PI;       // polar angle
-        
-                double dx = radius * Math.sin(phi) * Math.cos(theta);
-                double dy = radius * Math.cos(phi) * flattenFactor; // vertical compressed
-                double dz = radius * Math.sin(phi) * Math.sin(theta);
-        
-                double px = posX + dx;
-                double py = posY + dy;
-                double pz = posZ + dz;
-        
-                mod_NukeModMain.spawnTNMParticle(worldObj, "Flash",
-                    px, py, pz,
-                    0.0D, 0.0D, 0.0D, 0.0F,
-                    1F, 1F, 0.3F,
-                    1F,
-                    80,
-                    true,
-                    10,
-                    true,
-                    false,
-                    0F, 0F, 0F,
-                    1F,
-                    false
-                );
-            }
-        }
         for (int i = 0; i < samples; i++) {
             double theta = rand.nextDouble() * 2.0 * Math.PI; // azimuth
             double phi   = rand.nextDouble() * Math.PI;       // polar angle

@@ -2,8 +2,10 @@ package net.minecraft.src;
 
 import java.util.Random;
 
+import forge.ITextureProvider;
 
-public class TNM_Centrifuge extends BlockContainer{
+
+public class TNM_Centrifuge extends BlockContainer implements ITextureProvider{
     private int Top;
     private int Side;
     private int Bottom;
@@ -87,4 +89,8 @@ public class TNM_Centrifuge extends BlockContainer{
         return new TNM_TileEntityCentrifuge();
     }
 
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

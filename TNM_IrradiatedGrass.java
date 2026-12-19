@@ -2,17 +2,21 @@ package net.minecraft.src;
 
 import java.util.Random;
 
-public class TNM_IrradiatedGrass extends Block {
+import forge.ITextureProvider;
+
+public class TNM_IrradiatedGrass extends Block implements ITextureProvider{
 	private int side;
 	private int top;
 	private int bottom;
+	private int top2;
 
-	protected TNM_IrradiatedGrass(int var1, int index1, int index2, int index3) {
+	protected TNM_IrradiatedGrass(int var1, int index1, int index2, int index3, int metaindex) {
 		super(var1, Material.grassMaterial);
 		this.stepSound = Block.soundGrassFootstep;
 		this.side = index1;
 		this.top = index2;
 		this.bottom = index3;
+		this.top2 = metaindex;
 	}
 
 	@Override
@@ -40,17 +44,32 @@ public class TNM_IrradiatedGrass extends Block {
 
 
 	public int idDropped(int var1, Random var2) {
-		return Block.dirt.blockID;
+		return mod_NukeModMain.NukeDirt.blockID;
 	}
 
-    public int getBlockTextureFromSide(int side) {
-		if (side == 0){
-            return this.bottom;
-        } else if (side == 1){
-            return this.top;
-        } else {
-            return this.side;
-        }
+    public int getBlockTextureFromSideAndMetadata(int side, int meta) {
+		if (meta == 0){
+			if (side == 0){
+				return this.bottom;
+			} else if (side == 1){
+				return this.top;
+			} else {
+				return this.side;
+			}
+		} else {
+			if (side == 0){
+				return this.top2;
+			} else if (side == 1){
+				return this.top2;
+			} else {
+				return this.top2;
+			}
+		}
+		
 	}
 
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

@@ -41,7 +41,7 @@ public class TNM_GuiNuclearGenerator extends GuiContainer {
 
     @Override
     protected void drawGuiContainerBackgroundLayer(float f) {
-        int tex = mc.renderEngine.getTexture("/NukeTex/RTGGui.png");
+        int tex = mc.renderEngine.getTexture("/NukeTex/GUI/RTGGui.png");
         mc.renderEngine.bindTexture(tex);
     
         int x = (width - xSize) / 2;

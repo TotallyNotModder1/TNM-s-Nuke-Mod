@@ -101,6 +101,7 @@ public class TNM_SoundHelper {
 
     public static void playGlobalSound(String filename, float baseVolume, boolean loop) {
         SoundSystem sys = getSoundSystem();
+        Entity ent = ModLoader.getMinecraftInstance().thePlayer;
         if (sys == null) return;
     
         URL url = TNM_SoundHelper.class.getClassLoader().getResource("NukeTex/sounds/" + filename);
@@ -115,8 +116,8 @@ public class TNM_SoundHelper {
         // Create a non‑positional source (x,y,z = 0,0,0 and attenuation = 0 disables 3D)
         sys.newSource(
             false, sourceName, url, filename, loop,
-            0f, 0f, 0f,
-            0, 0f
+            (float)ent.posX, (float)ent.posY, (float)ent.posZ,
+            0, 0F
         );
     
         // Apply master volume scaling

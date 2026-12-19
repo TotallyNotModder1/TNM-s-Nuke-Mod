@@ -21,10 +21,17 @@ public class TNM_ContainerAssembler extends Container {
         this.addSlot(new Slot(tile, 16, 82, 89)); // adjust coords to fit your GUI
 
         // -- Flask Input (17)
-        this.addSlot(new Slot(tile, 17, 59, 111));
+        this.addSlot(new Slot(tile, 17, 59, 111){
+        public boolean isItemValid(ItemStack stack) {
+            return stack.itemID == mod_NukeModMain.FlaskLava.shiftedIndex
+                || stack.itemID == mod_NukeModMain.FlaskNuclearWaste.shiftedIndex;
+        }});
 
         // -- Flask Output (18)
-        this.addSlot(new Slot(tile, 18, 28, 111));
+        this.addSlot(new Slot(tile, 18, 28, 111){
+        public boolean isItemValid(ItemStack stack) {
+            return stack.itemID == mod_NukeModMain.EmptyFlask.shiftedIndex;
+        }});;
 
         // --- Player inventory (3 rows × 9 cols) ---
         for (int row = 0; row < 3; row++) {

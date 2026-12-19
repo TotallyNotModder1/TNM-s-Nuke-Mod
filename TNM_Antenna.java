@@ -2,7 +2,9 @@ package net.minecraft.src;
 
 import java.util.Random;
 
-public class TNM_Antenna extends Block {
+import forge.ITextureProvider;
+
+public class TNM_Antenna extends Block implements ITextureProvider {
 	private int Side;
 	private int Top;
 	private int Bottom;
@@ -114,4 +116,9 @@ public class TNM_Antenna extends Block {
 	public int idDropped(int var1, Random var2) {
 		return this.blockID;
 	}
+
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

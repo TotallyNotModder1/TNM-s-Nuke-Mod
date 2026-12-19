@@ -59,7 +59,7 @@ public class TNM_MHeadHandlerOShell extends Entity{
             rC = 23 * Math.sqrt(sizemultiplier);
             color1 = 0.95F;
             color2 = 0.95F;
-            latescale = (float) (150F + worldObj.rand.nextInt(5)  * Math.sqrt(sizemultiplier));
+            latescale = (float) (90F + worldObj.rand.nextInt(5)  * Math.sqrt(sizemultiplier));
             spinC = this.ticksExisted * 40;
             particlename = "Smoke";
         }
@@ -165,7 +165,7 @@ public class TNM_MHeadHandlerOShell extends Entity{
             
                     mod_NukeModMain.spawnTNMParticle(worldObj, "Smoke",
                         px, py, pz,
-                        0.0D, 0.0D, 0.0D, 0.0F,   // gravity
+                        0.0D, -0.2D, 0.0D, 0.0F,   // gravity
                         0.95F, 0.95F, 0.95F, // RGB
                         1,                  // brightness
                         skirtscale,              // initial scale
@@ -175,7 +175,7 @@ public class TNM_MHeadHandlerOShell extends Entity{
                         false,              // color aging
                         0.3F, 0.3F, 0.3F,   // target RGB
                         90F,
-                        false               // target scale (same as initial)
+                        true               // target scale (same as initial)
                     );
                 }
             }
@@ -206,7 +206,7 @@ public class TNM_MHeadHandlerOShell extends Entity{
                     false,
                     0F, 0F, 0F,
                     1F,
-                    false
+                    true
                 );
             }
         }

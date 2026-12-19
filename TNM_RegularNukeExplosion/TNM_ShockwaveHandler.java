@@ -20,7 +20,7 @@ public class TNM_ShockwaveHandler extends Entity{
     public void onUpdate() {
         super.onUpdate();
     
-        worldObj.playSoundEffect(this.posX, this.posY, this.posZ, "ambient.weather.thunder", 10.0F, 0.5F + rand.nextFloat() * 0.2F);
+        worldObj.playSoundEffect(posX, posY, posZ, "ambient.weather.thunder", 2000.0F, 0.05F + rand.nextFloat() * 0.2F);
         int maxRadius = setradius;
         int wilsonmaxradius = setradius / 2;
     
@@ -37,7 +37,7 @@ public class TNM_ShockwaveHandler extends Entity{
         }
     
         int samples = 3;
-        int samples2 = 16;
+        int samples2 = 18;
     
         for (int i = 0; i < samples; i++) {
             double theta = this.rand.nextDouble() * 2.0 * Math.PI;
@@ -54,19 +54,35 @@ public class TNM_ShockwaveHandler extends Entity{
             int bx = (int)Math.floor(this.posX + currentRadius * Math.cos(theta));
             int bz = (int)Math.floor(this.posZ + currentRadius * Math.sin(theta));
             int by = worldObj.getHeightValue(bx, bz);
+
+            // Direction vector from particle to entity origin
+            double dx = this.posX - bx;
+            double dy = this.posY - by;
+            double dz = this.posZ - bz;
+
+            // Normalize
+            double dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+            if (dist > 0.0001D) {
+                dx /= dist;
+                dy /= dist;
+                dz /= dist;
+            }
+
+            // Scale velocity (tweak multiplier for strength)
+            double vel = -0.15D + worldObj.rand.nextDouble() * -0.45D; // 0.2–0.3 range
     
             mod_NukeModMain.spawnTNMParticle(worldObj, "Smoke", 
                 bx + 0.5 + worldObj.rand.nextInt(1), by + 1, bz + 0.5 + worldObj.rand.nextInt(5),
-                0.0D + worldObj.rand.nextInt(1), 0.07D, 0.0D + worldObj.rand.nextInt(1), 0.005F,
-                0.5F, 0.5F, 0.5F,
+                dx * vel + worldObj.rand.nextInt(1), 0.09D, dz * vel + worldObj.rand.nextInt(1), 0.005F,
+                1F, 1F, 1F,
                 1,
-                5,
+                10,
                 false,
                 40 + worldObj.rand.nextInt(5),
                 true,
-                false,
-                0.3F, 0.3F, 0.3F,
-                35F,
+                true,
+                0.2F, 0.2F, 0.2F,
+                60F,
                 true
             );
         }

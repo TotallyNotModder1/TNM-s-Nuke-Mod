@@ -2,8 +2,10 @@ package net.minecraft.src;
 
 import java.util.Random;
 
+import forge.ITextureProvider;
 
-public class TNM_HeatPipe extends BlockContainer{
+
+public class TNM_HeatPipe extends BlockContainer implements ITextureProvider{
 
     public TNM_HeatPipe(int id, Material material, int index){
         super(id, material);
@@ -84,4 +86,8 @@ public class TNM_HeatPipe extends BlockContainer{
         return new TNM_TileEntityHeatPipe();
     }
 
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

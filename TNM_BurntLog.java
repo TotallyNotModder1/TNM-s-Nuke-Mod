@@ -2,7 +2,9 @@ package net.minecraft.src;
 
 import java.util.Random;
 
-public class TNM_BurntLog extends Block {
+import forge.ITextureProvider;
+
+public class TNM_BurntLog extends Block implements ITextureProvider {
 	private int side;
 	private int top;
 	public static boolean fallInstantly = false;
@@ -29,7 +31,7 @@ public class TNM_BurntLog extends Block {
 		if(canFallBelow(var1, var2, var3 - 1, var4) && var3 >= 0) {
 			byte var8 = 32;
 			if(!fallInstantly && var1.checkChunksExist(var2 - var8, var3 - var8, var4 - var8, var2 + var8, var3 + var8, var4 + var8)) {
-				EntityFallingSand var9 = new EntityFallingSand(var1, (double)((float)var2 + 0.5F), (double)((float)var3 + 0.5F), (double)((float)var4 + 0.5F), this.blockID);
+				TNM_EntityFallingSand var9 = new TNM_EntityFallingSand(var1, (double)((float)var2 + 0.5F), (double)((float)var3 + 0.5F), (double)((float)var4 + 0.5F), this.blockID);
 				var1.entityJoinedWorld(var9);
 			} else {
 				var1.setBlockWithNotify(var2, var3, var4, 0);
@@ -76,4 +78,8 @@ public class TNM_BurntLog extends Block {
 		}
 	}
 
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

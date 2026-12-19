@@ -1,6 +1,8 @@
 package net.minecraft.src;
 
-public class TNM_Fuel extends Item {
+import forge.ITextureProvider;
+
+public class TNM_Fuel extends Item implements ITextureProvider {
 
     public TNM_Fuel(int id, int maxdamage) {
         super(id);
@@ -8,4 +10,8 @@ public class TNM_Fuel extends Item {
         this.setMaxDamage(maxdamage);
     }
 
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/items.png";
+    }
 }

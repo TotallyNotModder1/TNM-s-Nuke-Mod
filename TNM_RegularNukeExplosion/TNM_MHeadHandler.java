@@ -20,8 +20,21 @@ public class TNM_MHeadHandler extends Entity{
         this.motionY = 0.2D;
         this.moveEntity(this.motionX, this.motionY, this.motionZ);
         ++ticksExisted;
-
         
+        float color1 = 0.9F;
+        float color2 = 0.5F;
+        float color3 = 0.9F;
+        float color4 = 1F;
+        float latescale = (float) (35 + worldObj.rand.nextInt(10) * Math.sqrt(sizemultiplier));
+        
+
+        if (ticksExisted >= 680 * Math.sqrt(sizemultiplier)){
+            color1 = 0.25F;
+            color2 = 0.0F;
+            color3 = 0.25F;
+            color4 = 0.0F;
+            latescale = (float) (70 + worldObj.rand.nextInt(10) * Math.sqrt(sizemultiplier));
+        }
 
         //--------------Inner--------------//
         int samples = (int) (4 * Math.sqrt(sizemultiplier)); // number of particles per tick
@@ -53,15 +66,17 @@ public class TNM_MHeadHandler extends Entity{
             vx *= speed;
             vy *= speed;
             vz *= speed;
+
+            float scale = latescale;
         
             mod_NukeModMain.spawnTNMParticle(worldObj, "Flash",
                 px, py, pz,
                 vx, vy, vz, 0.0F,
-                1F,
-                0.9F,
-                0.9F,
+                color3,
+                color4,
+                color4,
                 1,
-                (float)(35 * Math.sqrt(sizemultiplier)),
+                scale,
                 true,
                 60,
                 false,
@@ -107,8 +122,8 @@ public class TNM_MHeadHandler extends Entity{
             mod_NukeModMain.spawnTNMParticle(worldObj, "Smoke",
                 px, py, pz,
                 vx, vy, vz, 0.0F,
-                0.9F,
-                0.5F,
+                color1,
+                color2,
                 0.0F,
                 1,
                 (float) (35 + worldObj.rand.nextInt(10) * Math.sqrt(sizemultiplier)),
@@ -153,13 +168,14 @@ public class TNM_MHeadHandler extends Entity{
             vx *= speed;
             vy *= speed;
             vz *= speed;
-        
+            
+            
             mod_NukeModMain.spawnTNMParticle(worldObj, "Smoke",
                 px, py, pz,
                 vx, vy, vz, 0.0F,
-                0.3F,
-                0.1F,
-                0.1F,
+                1F,
+                0.8F,
+                0.0F,
                 1,
                 (float) (25+ worldObj.rand.nextInt(4) * Math.sqrt(sizemultiplier)),
                 true,
@@ -227,8 +243,8 @@ public class TNM_MHeadHandler extends Entity{
             }
         }
         */
-    
-        if (ticksExisted >= 680 * Math.sqrt(sizemultiplier)){
+
+        if (ticksExisted >= 1000 * Math.sqrt(sizemultiplier)){
             this.setEntityDead();
         }
     }

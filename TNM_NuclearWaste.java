@@ -4,8 +4,9 @@ import java.util.List;
 import java.util.Random;
 
 import TNM_AudioManager.TNM_SoundHelper;
+import forge.ITextureProvider;
 
-public class TNM_NuclearWaste extends Block {
+public class TNM_NuclearWaste extends Block implements ITextureProvider{
 	private boolean Fallout;
 
 	protected TNM_NuclearWaste(int id, int index, boolean fallout) {
@@ -202,4 +203,9 @@ public class TNM_NuclearWaste extends Block {
 	public boolean shouldSideBeRendered(IBlockAccess var1, int var2, int var3, int var4, int var5) {
 		return var5 == 1 ? true : super.shouldSideBeRendered(var1, var2, var3, var4, var5);
 	}
+
+	@Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

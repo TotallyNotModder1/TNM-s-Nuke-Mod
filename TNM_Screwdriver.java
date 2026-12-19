@@ -1,6 +1,8 @@
 package net.minecraft.src;
 
-public class TNM_Screwdriver extends Item { 
+import forge.ITextureProvider;
+
+public class TNM_Screwdriver extends Item implements ITextureProvider { 
 
     public TNM_Screwdriver(int id){
         super(id);
@@ -17,5 +19,10 @@ public class TNM_Screwdriver extends Item {
 
         world.playSoundAtEntity(player, "nukemod.wrench", 1.0F, 1.0F / (itemRand.nextFloat() * 0.4F + 0.8F));
         return true;
+    }
+
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/items.png";
     }
 }

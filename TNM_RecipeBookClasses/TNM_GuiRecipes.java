@@ -68,7 +68,7 @@ public class TNM_GuiRecipes extends GuiContainer {
     @Override
     protected void drawGuiContainerBackgroundLayer(float f) {
         GL11.glColor4f(1F, 1F, 1F, 1F);
-        int tex = mc.renderEngine.getTexture("/NukeTex/assemblytablepage.png");
+        int tex = mc.renderEngine.getTexture("/NukeTex/GUI/assemblytablepage.png");
         mc.renderEngine.bindTexture(tex);
         int x = (width - xSize) / 2;
         int y = (height - ySize) / 2;

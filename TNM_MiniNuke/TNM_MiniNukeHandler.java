@@ -2,6 +2,7 @@ package TNM_MiniNuke;
 
 import TNM_RegularNukeExplosion.TNM_BaseCloudHandler;
 import TNM_RegularNukeExplosion.TNM_BurnWaveHandler;
+import TNM_RegularNukeExplosion.TNM_EntityCustomFX;
 import TNM_RegularNukeExplosion.TNM_MHeadHandler;
 import TNM_RegularNukeExplosion.TNM_MHeadHandlerOShell;
 import TNM_RegularNukeExplosion.TNM_ShockwaveHandler;
@@ -29,7 +30,11 @@ public class TNM_MiniNukeHandler extends Entity{
         TNM_WilsonCloudHandler Wilson = new TNM_WilsonCloudHandler(worldObj, this.posX, this.posY, this.posZ, 35, true, false);
         TNM_BurnWaveHandler Burnwave = new TNM_BurnWaveHandler(worldObj, this.posX, this.posY, this.posZ, 15);
         TNM_MiniNukeMushroomCloud Mushroomcloud = new TNM_MiniNukeMushroomCloud(worldObj, this.posX, this.posY, this.posZ);
+        TNM_EntityCustomFX effect = new TNM_EntityCustomFX(worldObj, posX, posY, posZ,
+        0, 0.0D, 0, 10, 0, 100, 25, 500);
+
         if (ticksExisted == 1){
+            /* 
                 mod_NukeModMain.spawnTNMParticle(worldObj, "Flash", 
                 posX, posY, posZ,   
                 0.0D, 0.0D, 0.0D, 0.00F,
@@ -45,7 +50,8 @@ public class TNM_MiniNukeHandler extends Entity{
                 0.1F, 0.0F, 0.0F, //Target RGB
                 0F,
                 false
-            );
+            ); */
+            worldObj.entityJoinedWorld(effect);
             mod_NukeModMain.triggerNukeCrater(worldObj, (int)this.posX, (int)this.posY, (int)this.posZ, 5, 10, 0.3);
             mod_NukeModMain.triggerNukeBlastStep2(worldObj, (int)this.posX, (int)this.posY, (int)this.posZ, 30, 0.5);
         }  

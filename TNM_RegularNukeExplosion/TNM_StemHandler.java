@@ -65,7 +65,7 @@ public class TNM_StemHandler extends Entity{
                 double pz = this.posZ + (rand.nextDouble() * 0.6 - 0.3);
     
                 double vel = rand.nextDouble() * 0.4D;
-                float scale = (float)(70F + rand.nextInt(10) * Math.sqrt(sizemultiplier));
+                float scale = (float)(30F + rand.nextInt(40) * Math.sqrt(sizemultiplier));
             
                 mod_NukeModMain.spawnStemparticle(
                     worldObj, "Smoke", px, py, pz, 
@@ -82,7 +82,7 @@ public class TNM_StemHandler extends Entity{
                 double pz = this.posZ + (rand.nextDouble() * 0.6 - 0.3);
     
                 double vel = rand.nextDouble() * 0.25D;
-                float scale = (float)(70F + rand.nextInt(10) * Math.sqrt(sizemultiplier));
+                float scale = (float)(30F + rand.nextInt(40) * Math.sqrt(sizemultiplier));
             
                 mod_NukeModMain.spawnStemparticle(
                     worldObj, "Smoke", px, py, pz, 

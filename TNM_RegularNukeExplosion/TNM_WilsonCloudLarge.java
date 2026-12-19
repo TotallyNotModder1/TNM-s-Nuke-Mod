@@ -65,11 +65,11 @@ public class TNM_WilsonCloudLarge extends Entity{
                 1,
                 20F,
                 false,
-                15,
+                30,
                 true,
                 false,
                 0.3F, 0.3F, 0.3F,
-                35F,
+                60F,
                 true
                 );
             }
@@ -97,7 +97,7 @@ public class TNM_WilsonCloudLarge extends Entity{
                 1,
                 100F,
                 false,
-                15,
+                30,
                 true,
                 false,
                 0.3F, 0.3F, 0.3F,

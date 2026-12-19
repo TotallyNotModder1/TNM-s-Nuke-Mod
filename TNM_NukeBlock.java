@@ -2,8 +2,10 @@ package net.minecraft.src;
 
 import java.util.Random;
 
+import forge.ITextureProvider;
 
-public class TNM_NukeBlock extends Block{
+
+public class TNM_NukeBlock extends Block implements ITextureProvider{
     private int Tip;
     private int Side;
 
@@ -37,4 +39,9 @@ public class TNM_NukeBlock extends Block{
         return this.blockID;
     }
 
+    
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

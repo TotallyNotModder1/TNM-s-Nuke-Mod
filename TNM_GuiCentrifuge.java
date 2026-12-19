@@ -23,7 +23,7 @@ public class TNM_GuiCentrifuge extends GuiContainer {
     
     @Override
     protected void drawGuiContainerBackgroundLayer(float f) {
-        int tex = mc.renderEngine.getTexture("/NukeTex/GuiCentrifuge.png");
+        int tex = mc.renderEngine.getTexture("/NukeTex/GUI/GuiCentrifuge.png");
         mc.renderEngine.bindTexture(tex);
     
         int x = (width - xSize) / 2;

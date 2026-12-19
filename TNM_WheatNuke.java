@@ -3,9 +3,10 @@ package net.minecraft.src;
 import java.util.Random;
 
 import TNM_MiniNuke.TNM_WheatNukePrimed;
+import forge.ITextureProvider;
 
 
-public class TNM_WheatNuke extends Block{
+public class TNM_WheatNuke extends Block implements ITextureProvider{
     private int top;
     private int side;
     private int bottom;
@@ -45,4 +46,9 @@ public class TNM_WheatNuke extends Block{
         return this.blockID;
     }
 
+    
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

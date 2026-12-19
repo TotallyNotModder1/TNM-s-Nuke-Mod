@@ -3,6 +3,7 @@ package net.minecraft.src;
 import org.lwjgl.opengl.GL11;
 
 import TNM_MiniNuke.TNM_WheatNukePrimed;
+import forge.ITextureProvider;
 
 public class TNM_RenderWheatNuke extends Render {
 	private RenderBlocks blockRenderer = new RenderBlocks();
@@ -32,7 +33,12 @@ public class TNM_RenderWheatNuke extends Render {
 		}
 
 		var10 = (1.0F - ((float)var1.wheatfuse - var9 + 1.0F) / 100.0F) * 0.8F;
-		this.loadTexture("/terrain.png");
+		Block WheatNuke = mod_NukeModMain.WheatNuke;
+		if (WheatNuke instanceof ITextureProvider) {
+			this.loadTexture(((ITextureProvider) WheatNuke).getTextureFile());
+		} else {
+			this.loadTexture("/terrain.png");
+		}
 		this.blockRenderer.renderBlockOnInventory(mod_NukeModMain.WheatNuke, 0, var1.getEntityBrightness(var9));
 		if(var1.wheatfuse / 5 % 2 == 0) {
 			GL11.glDisable(GL11.GL_TEXTURE_2D);

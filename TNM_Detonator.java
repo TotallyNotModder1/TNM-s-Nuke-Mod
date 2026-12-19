@@ -3,8 +3,9 @@ package net.minecraft.src;
 import java.util.HashMap;
 
 import TNM_AudioManager.TNM_SoundHelper;
+import forge.ITextureProvider;
 
-public class TNM_Detonator extends Item {
+public class TNM_Detonator extends Item implements ITextureProvider{
     // Store antenna coordinates per player
     private static HashMap<String, int[]> boundCoords = new HashMap<String, int[]>();
 
@@ -16,8 +17,15 @@ public class TNM_Detonator extends Item {
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
         if (player.isSneaking()) {
-            activateBound(world, player);
-            TNM_SoundHelper.playEntitySound(player, "button14.wav", 1.0F);
+            if (!boundCoords.isEmpty()){
+                activateBound(world, player);
+            }
+
+            if (boundCoords.isEmpty()){
+                player.addChatMessage("No Bound Coordinates!");
+                TNM_SoundHelper.playEntitySound(player, "blip1.wav", 1.0F);
+            }
+
             return stack;
         }
 
@@ -44,7 +52,7 @@ public class TNM_Detonator extends Item {
                     // Normal right‑click → bind coordinates to this player
                     boundCoords.put(player.username, new int[]{x, y, z});
                     TNM_SoundHelper.playEntitySound(player, "blip1.wav", 1.0F);
-
+                    player.addChatMessage("Bound detonator at (" + x + ", " + y + ", " + z + ")");
                 }
             }
         }
@@ -61,8 +69,16 @@ public class TNM_Detonator extends Item {
                 Block block = Block.blocksList[id];
                 if (block instanceof TNM_Antenna) {
                     ((TNM_Antenna)block).trigger(world, x, y, z);
+                    player.addChatMessage("Detonated!");
+                    TNM_SoundHelper.playEntitySound(player, "button14.wav", 1.0F);
+                    boundCoords.clear();
                 }
             }
         }
+    }
+
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/items.png";
     }
 }

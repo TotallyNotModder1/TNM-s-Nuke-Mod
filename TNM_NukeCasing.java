@@ -2,7 +2,9 @@ package net.minecraft.src;
 
 import java.util.Random;
 
-public class TNM_NukeCasing extends Block {
+import forge.ITextureProvider;
+
+public class TNM_NukeCasing extends Block implements ITextureProvider{
 	private int side;
 	private int top;
 
@@ -34,5 +36,10 @@ public class TNM_NukeCasing extends Block {
             return this.side;
         }
 	}
+
+	@Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 
 }

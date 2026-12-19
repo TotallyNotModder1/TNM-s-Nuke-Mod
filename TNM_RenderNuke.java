@@ -2,6 +2,8 @@ package net.minecraft.src;
 
 import org.lwjgl.opengl.GL11;
 
+import forge.ITextureProvider;
+
 public class TNM_RenderNuke extends Render {
 	private RenderBlocks blockRenderer = new RenderBlocks();
 
@@ -30,7 +32,12 @@ public class TNM_RenderNuke extends Render {
 		}
 
 		var10 = (1.0F - ((float)var1.nukefuse - var9 + 1.0F) / 100.0F) * 0.8F;
-		this.loadTexture("/terrain.png");
+		Block nukeBlock = mod_NukeModMain.BlockNuke;
+		if (nukeBlock instanceof ITextureProvider) {
+			this.loadTexture(((ITextureProvider) nukeBlock).getTextureFile());
+		} else {
+			this.loadTexture("/terrain.png");
+		}
 		this.blockRenderer.renderBlockOnInventory(mod_NukeModMain.BlockNuke, 0, var1.getEntityBrightness(var9));
 		if(var1.nukefuse / 5 % 2 == 0) {
 			GL11.glDisable(GL11.GL_TEXTURE_2D);

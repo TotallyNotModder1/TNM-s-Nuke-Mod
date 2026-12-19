@@ -4,9 +4,10 @@ import java.util.Random;
 
 import TNM_AudioManager.TNM_SoundHelper;
 import TNM_RegularNukeExplosion.TNM_ExplosionHandler;
+import forge.ITextureProvider;
 
 
-public class TNM_NuclearWarhead extends BlockContainer{
+public class TNM_NuclearWarhead extends BlockContainer implements ITextureProvider{
     private int Top;
     private int Side;
     private int Bottom;
@@ -151,4 +152,8 @@ public class TNM_NuclearWarhead extends BlockContainer{
         return new TNM_TileEntityWarhead();
     }
 
+    @Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

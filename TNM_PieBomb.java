@@ -3,8 +3,9 @@ package net.minecraft.src;
 import java.util.Random;
 
 import TNM_BakerExplosion.TNM_BakerExplosion;
+import forge.ITextureProvider;
 
-public class TNM_PieBomb extends Block {
+public class TNM_PieBomb extends Block implements ITextureProvider{
 	private int Side;
 	private int Top;
 	private int Bottom;
@@ -86,4 +87,9 @@ public class TNM_PieBomb extends Block {
 	public int idDropped(int var1, Random var2) {
 		return mod_NukeModMain.Pie.shiftedIndex;
 	}
+
+	@Override
+    public String getTextureFile() {
+        return "/NukeTex/terrain.png";
+    }
 }

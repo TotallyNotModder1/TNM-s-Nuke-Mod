@@ -19,12 +19,12 @@ public class TNM_BurnWaveHandler extends Entity{
         super.onUpdate();
     
         int maxRadius = setradius;
-        if (this.ticksExisted % 3 != 0) {
+        if (this.ticksExisted % 4 != 0) {
             return;
         }
 
         // Radius grows faster: +2 blocks per step
-        int currentRadius = (this.ticksExisted / 3) * 2;
+        int currentRadius = (this.ticksExisted / 4) * 2;
         if (currentRadius > maxRadius) {
             this.setEntityDead();
             return;
@@ -40,10 +40,6 @@ public class TNM_BurnWaveHandler extends Entity{
     
             // Apply burn only to the surface block
             mod_NukeModMain.ShockWaveTypes(worldObj, "Burn", bx, by, bz);
-        }
-
-        if (ticksExisted > 600) {
-            this.setEntityDead();
         }
     }
     

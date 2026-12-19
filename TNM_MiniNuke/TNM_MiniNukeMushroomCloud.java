@@ -106,7 +106,7 @@ public class TNM_MiniNukeMushroomCloud extends Entity{
             double apx = this.posX + (worldObj.rand.nextDouble() * 6.0 - 2.0); // random offset -1..+1
             double apz = this.posZ + (worldObj.rand.nextDouble() * 6.0 - 2.0);
     
-            float scale = 10F + worldObj.rand.nextInt(2); // 45F ± 5
+            float scale = 25F + worldObj.rand.nextInt(2); // 45F ± 5
     
             mod_NukeModMain.spawnTNMParticle(worldObj, "Smoke",
                 px, py, pz,
@@ -115,7 +115,7 @@ public class TNM_MiniNukeMushroomCloud extends Entity{
                 1,                  // brightness
                 scale,              // initial scale
                 false,              // fullbright
-                150,                 // lifespan
+                100,                 // lifespan
                 false,              // scale aging
                 false,              // color aging
                 0.3F, 0.3F, 0.3F,   // target RGB

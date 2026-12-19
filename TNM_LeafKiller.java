@@ -11,9 +11,9 @@ public class TNM_LeafKiller {
     }
 
     public void createCrater(World world, int x, int y, int z) {
-        int radius = 30;
+        int radius = 50;
         Random rand = world.rand;
-        double fuzziness = 0.5;
+        double fuzziness = 0.2;
     
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dy = -radius; dy <= radius; dy++) {
@@ -34,10 +34,11 @@ public class TNM_LeafKiller {
                                 }
                                 if (id == Block.grass.blockID){
                                     int roll = world.rand.nextInt(150);
-                                    if (roll == 1) {
-                                        world.setBlockWithNotify(x + dx, y + dy, z + dz, mod_NukeModMain.Trinitite.blockID);
+                                    int fireroll = world.rand.nextInt(35);
+                                    if (roll > 100) {
+                                        world.setBlockAndMetadataWithNotify(x + dx, y + dy, z + dz, mod_NukeModMain.IGrass.blockID, 1);
                                     }
-                                    else if (roll > 10 && roll < 20){
+                                    else if (fireroll == 1){
                                         world.setBlockWithNotify(x + dx, y + dy, z + dz, mod_NukeModMain.IGrass.blockID);
                                         if (world.getBlockId(x + dx, y + dy + 1, z + dz) == 0){
                                             world.setBlockWithNotify(x + dx, y + 1 + dy, z + dz, Block.fire.blockID);
@@ -89,7 +90,7 @@ public class TNM_LeafKiller {
                                         world.setBlockWithNotify(x + dx, y + dy, z + dz, 0);
                                 
                                         // Spawn a falling burnt log entity one block higher
-                                        EntityFallingSand falling = new EntityFallingSand(
+                                        TNM_EntityFallingSand falling = new TNM_EntityFallingSand(
                                             world,
                                             (double)(x + dx) + 0.5D,
                                             (double)(y + dy + 1) + 0.5D,
