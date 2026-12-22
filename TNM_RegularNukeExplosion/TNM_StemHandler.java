@@ -65,12 +65,12 @@ public class TNM_StemHandler extends Entity{
                 double pz = this.posZ + (rand.nextDouble() * 0.6 - 0.3);
     
                 double vel = rand.nextDouble() * 0.4D;
-                float scale = (float)(30F + rand.nextInt(40) * Math.sqrt(sizemultiplier));
+                float scale = (float)(30F + rand.nextInt(40));
             
                 mod_NukeModMain.spawnStemparticle(
                     worldObj, "Smoke", px, py, pz, 
-                    0.0D, vel, 0.0D,      // 0.2D velocity
-                    scale, 2000 + rand.nextInt(7), 600,       // Scale, Lifespan, Freeze Tick
+                    0.0D, vel * sizemultiplier, 0.0D,      // 0.2D velocity
+                    scale * sizemultiplier, 2000 + rand.nextInt(7) * (int)sizemultiplier, 600,       // Scale, Lifespan, Freeze Tick
                     false,                 // dragOn = false
                     0.3F, 0.3F, 0.3F
                 );
@@ -81,20 +81,20 @@ public class TNM_StemHandler extends Entity{
                 double py = this.posY;
                 double pz = this.posZ + (rand.nextDouble() * 0.6 - 0.3);
     
-                double vel = rand.nextDouble() * 0.25D;
-                float scale = (float)(30F + rand.nextInt(40) * Math.sqrt(sizemultiplier));
+                double vel = rand.nextDouble() * 0.4D;
+                float scale = (float)(30F + rand.nextInt(40));
             
                 mod_NukeModMain.spawnStemparticle(
                     worldObj, "Smoke", px, py, pz, 
-                    0.0D, vel, 0.0D,      // 0.2D velocity
-                    scale, 2000 + rand.nextInt(7), 600,       // Scale, Lifespan, Freeze Tick
+                    0.0D, vel * sizemultiplier, 0.0D,      // 0.2D velocity
+                    scale * sizemultiplier, 2000 + rand.nextInt(7) * (int)sizemultiplier, 600,       // Scale, Lifespan, Freeze Tick
                     false,                 // dragOn = false
-                    0.1F, 0.1F, 0.1F
+                    0.3F, 0.3F, 0.3F
                 );
             }
         }
 
-        if (ticksExisted > 2){
+        if (ticksExisted > 1){
             this.setEntityDead();
         }
 

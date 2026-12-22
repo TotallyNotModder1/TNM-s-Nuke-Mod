@@ -3,6 +3,7 @@ package net.minecraft.src;
 import java.util.Random;
 
 import TNM_AudioManager.TNM_SoundHelper;
+import TNM_BakerExplosion.TNM_BakerExplosion;
 import TNM_RegularNukeExplosion.TNM_ExplosionHandler;
 import forge.ITextureProvider;
 
@@ -93,7 +94,7 @@ public class TNM_NuclearWarhead extends BlockContainer implements ITextureProvid
         int casingid = mod_NukeModMain.NukeCasing.blockID;
     
         if (warhead != null && warhead.isFull()) {
-            TNM_ExplosionHandler entitynuke = new TNM_ExplosionHandler(world, x+0.5, y+0.5, z+0.5);
+            TNM_BakerExplosion entitynuke = new TNM_BakerExplosion(world, x+0.5, y+0.5, z+0.5, 150);
     
             world.setBlockWithNotify(x, y, z, 0);
             if (iscasingabove == casingid) world.setBlockWithNotify(x, y+1, z, 0);
@@ -107,11 +108,7 @@ public class TNM_NuclearWarhead extends BlockContainer implements ITextureProvid
     public void onNeighborBlockChange(World world, int x, int y, int z, int meta) {
         boolean powered = world.isBlockIndirectlyGettingPowered(x, y, z);
         boolean powered2 = world.isBlockGettingPowered(x, y, z);
-        int iscasingbelow = world.getBlockId(x, y - 1, z);
-        int iscasingabove = world.getBlockId(x, y + 1, z);
-        int casingid = mod_NukeModMain.NukeCasing.blockID;
         int metadata = world.getBlockMetadata(x, y, z);
-        TNM_ExplosionHandler entitynuke = new TNM_ExplosionHandler(world, (double)((float)x + 0.5F), (double)((float)y + 0.5F), (double)((float)z + 0.5F));
         TNM_TileEntityWarhead warhead = (TNM_TileEntityWarhead)world.getBlockTileEntity(x, y, z);
         if (powered && warhead.isFull() && metadata == 4 || powered2 && warhead.isFull() && metadata == 4){
             this.ignite(world, x, y, z);

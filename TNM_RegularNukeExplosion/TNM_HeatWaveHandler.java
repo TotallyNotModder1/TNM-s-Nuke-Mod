@@ -24,14 +24,14 @@ public class TNM_HeatWaveHandler extends Entity{
         }
 
         // Radius grows faster: +2 blocks per step
-        int currentRadius = (this.ticksExisted / 3) * 2;
+        int currentRadius = (this.ticksExisted / 2) * 2;
         if (currentRadius > maxRadius) {
             this.setEntityDead();
             return;
         }
     
         // Cover the circumference at this radius
-        int samples = 16;
+        int samples = 26;
         for (int i = 0; i < samples; i++) {
             double theta = this.rand.nextDouble() * 2.0 * Math.PI;
             int bx = (int)Math.floor(this.posX + currentRadius * Math.cos(theta));

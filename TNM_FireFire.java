@@ -10,8 +10,8 @@ public class TNM_FireFire {
     }
 
     public void createCrater(World world, int x, int y, int z) {
-        int radius = 10;
-        double fuzziness = 0.5;
+        int radius = 7;
+        double fuzziness = 0;
     
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dy = -radius; dy <= radius; dy++) {
@@ -26,7 +26,7 @@ public class TNM_FireFire {
                             Block block = Block.blocksList[id];
 
                             if (idabove == 0 && id > 0){
-                                int roll = world.rand.nextInt(10);
+                                int roll = world.rand.nextInt(40);
                                 if (roll == 1) {
                                     world.setBlockWithNotify(x + dx, y + dy + 1, z + dz, Block.fire.blockID);
                                 }

@@ -5,6 +5,7 @@ import java.util.List;
 import TNM_AudioManager.TNM_SoundHelper;
 import net.minecraft.src.Block;
 import net.minecraft.src.Entity;
+import net.minecraft.src.EntityLiving;
 import net.minecraft.src.EntityPlayer;
 import net.minecraft.src.ItemStack;
 import net.minecraft.src.NBTTagCompound;
@@ -154,6 +155,18 @@ public class TNM_FalloutWeather extends Entity{
         
         for (TNM_FalloutWeather e : list) {
             if (player.getDistanceToEntity(e) < 256) return true;
+        }
+        return false;
+    }
+
+    public static boolean isMobInFallout(World world, EntityLiving living) {
+        List<TNM_FalloutWeather> list = world.getEntitiesWithinAABB(
+            TNM_FalloutWeather.class,
+            living.boundingBox.expand(256, 256, 256) // radius
+        );
+        
+        for (TNM_FalloutWeather e : list) {
+            if (living.getDistanceToEntity(e) < 256) return true;
         }
         return false;
     }

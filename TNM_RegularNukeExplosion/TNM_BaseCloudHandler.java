@@ -8,12 +8,14 @@ import net.minecraft.src.mod_NukeModMain;
 public class TNM_BaseCloudHandler extends Entity{
     private boolean cold;
     private int sizemultiplier;
+    private int life;
 
-    public TNM_BaseCloudHandler(World world, double x, double y, double z, boolean iscold, int size) {
+    public TNM_BaseCloudHandler(World world, double x, double y, double z, boolean iscold, int size, int CloudLife) {
         super(world);
         this.setPosition(x, y, z);
         this.cold = iscold;
         this.sizemultiplier = size;
+        this.life = CloudLife;
     }
 
     @Override
@@ -48,7 +50,7 @@ public class TNM_BaseCloudHandler extends Entity{
                     1,
                     10 + worldObj.rand.nextInt(10),
                     false,
-                    2000 + worldObj.rand.nextInt(5),
+                    life + worldObj.rand.nextInt(5),
                     true,
                     false,
                     0.3F,
@@ -91,9 +93,9 @@ public class TNM_BaseCloudHandler extends Entity{
                     400 + worldObj.rand.nextInt(5),
                     true,
                     true,
-                    0.1F,
-                    0.1F,
-                    0.1F,
+                    0.3F,
+                    0.3F,
+                    0.3F,
                     80F - worldObj.rand.nextInt(20),
                     true
                 );

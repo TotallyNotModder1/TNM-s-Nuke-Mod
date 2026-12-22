@@ -18,7 +18,7 @@ public class TNM_ContainerAssembler extends Container {
         this.addSlot(new TNM_SlotAssembler(playerInv.player, tile, 15, 120, 35));
 
         // --- Blueprint slot (16) ---
-        this.addSlot(new Slot(tile, 16, 82, 89)); // adjust coords to fit your GUI
+        this.addSlot(new Slot(tile, 16, 82, 17)); // adjust coords to fit your GUI
 
         // -- Flask Input (17)
         this.addSlot(new Slot(tile, 17, 59, 111){

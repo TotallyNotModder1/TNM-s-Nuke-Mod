@@ -11,7 +11,7 @@ public class TNM_LeafKiller {
     }
 
     public void createCrater(World world, int x, int y, int z) {
-        int radius = 50;
+        int radius = 35;
         Random rand = world.rand;
         double fuzziness = 0.2;
     
@@ -34,17 +34,17 @@ public class TNM_LeafKiller {
                                 }
                                 if (id == Block.grass.blockID){
                                     int roll = world.rand.nextInt(150);
-                                    int fireroll = world.rand.nextInt(35);
                                     if (roll > 100) {
                                         world.setBlockAndMetadataWithNotify(x + dx, y + dy, z + dz, mod_NukeModMain.IGrass.blockID, 1);
-                                    }
-                                    else if (fireroll == 1){
-                                        world.setBlockWithNotify(x + dx, y + dy, z + dz, mod_NukeModMain.IGrass.blockID);
-                                        if (world.getBlockId(x + dx, y + dy + 1, z + dz) == 0){
-                                            world.setBlockWithNotify(x + dx, y + 1 + dy, z + dz, Block.fire.blockID);
-                                        }
                                     } else {
                                         world.setBlockWithNotify(x + dx, y + dy, z + dz, mod_NukeModMain.IGrass.blockID);
+                                    }
+                                }
+                                if (id == Block.obsidian.blockID){
+                                    if (world.getBlockId(x + dx, y + dy, z + dz) == Block.obsidian.blockID){
+                                        if (world.rand.nextInt(50) == 1){
+                                            world.setBlockWithNotify(x + dx, y + dy, z + dz, mod_NukeModMain.ShattOb.blockID);
+                                        }
                                     }
                                 }
                                 if (id == Block.dirt.blockID){
@@ -160,7 +160,7 @@ public class TNM_LeafKiller {
                 double dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
                 if (dist <= damageRadius && dist > 0.01) {
                     // Damage
-                    ((EntityLiving)e).attackEntityFrom(null, 4);
+                    ((EntityLiving)e).attackEntityFrom(null, 7);
     
                     // Normalize direction
                     dx /= dist;

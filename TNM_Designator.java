@@ -25,7 +25,7 @@ public class TNM_Designator extends Item implements ITextureProvider{
         if (player.isSneaking()) {
             int nextMode = (mode == MOD_SURFACE) ? MODE_AIR : MOD_SURFACE;
             stack.setItemDamage(nextMode);
-            TNM_SoundHelper.playEntitySound(player, "blip1.wav", 0.8F);
+            TNM_SoundHelper.playEntitySound(player, "button9.wav", 0.8F);
             player.addChatMessage(nextMode == MOD_SURFACE ? "MODE: Surface Burst" : "MODE: Air Burst");
             return stack;
         }
@@ -54,7 +54,7 @@ public class TNM_Designator extends Item implements ITextureProvider{
             int id = world.getBlockId(x, y, z);
 
             player.addChatMessage("INCOMING");
-            TNM_SoundHelper.playEntitySound(player, "blip1.wav", 1.0F);
+            TNM_SoundHelper.playGlobalSound("button14.wav", 1.0F, false);
 
             if (id > 0) {
                 if (!world.multiplayerWorld) {
@@ -65,7 +65,7 @@ public class TNM_Designator extends Item implements ITextureProvider{
             }
         } else {
             player.addChatMessage("TARGET TOO FAR AWAY");
-            TNM_SoundHelper.playEntitySound(player, "blip1.wav", 1.0F);
+            TNM_SoundHelper.playGlobalSound("blip1.wav", 1.0F, false);
         }
         return stack;
     }

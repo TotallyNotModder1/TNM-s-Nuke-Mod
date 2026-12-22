@@ -13,14 +13,16 @@ public class TNM_Trinitite extends Block implements ITextureProvider{
 	private boolean CanFall;
 	private boolean isOre;
 	private int oredrop;
+	public int radiationLevel;
 
-	protected TNM_Trinitite(int var1, int index1, boolean isirradiated, boolean canfall, boolean isore, int OreDrop, Material material) {
+	protected TNM_Trinitite(int var1, int index1, boolean isirradiated, boolean canfall, boolean isore, int OreDrop, Material material, int radlevel) {
 		super(var1, material);
 		this.blockIndexInTexture = index1;
 		this.irradiated = isirradiated;
 		this.CanFall = canfall;
 		this.isOre = isore;
 		this.oredrop = OreDrop;
+		this.radiationLevel = radlevel;
 	}
 
 
@@ -165,6 +167,10 @@ public class TNM_Trinitite extends Block implements ITextureProvider{
 		} else {
 			return this.oredrop;
 		}
+	}
+
+	public int getRadiationLevel(){
+		return this.radiationLevel;
 	}
 
 	public int tickRate() {

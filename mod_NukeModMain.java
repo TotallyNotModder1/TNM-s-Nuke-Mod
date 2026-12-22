@@ -12,15 +12,18 @@ import org.lwjgl.opengl.GL11;
 
 import TNM_AudioManager.TNM_SoundHelper;
 import forge.MinecraftForge;
+import forge.MinecraftForgeClient;
 import forge.ForgeHooksClient;
 import forge.Property;
+import TNM_BakerExplosion.TNM_BakerCloud;
 import TNM_BakerExplosion.TNM_BakerExplosion;
-import TNM_BakerExplosion.TNM_BakerMushroomCloud;
+import TNM_BakerExplosion.TNM_PieEntity;
 import TNM_MiniNuke.TNM_ClassicalNuke;
 import TNM_MiniNuke.TNM_MiniNukeHandler;
 import TNM_MiniNuke.TNM_MiniNukeMushroomCloud;
 import TNM_MiniNuke.TNM_MininukeEntity;
 import TNM_MiniNuke.TNM_WheatNukePrimed;
+import TNM_PlasmaExplosion.TNM_BetterFamNukeExplosion;
 import TNM_PlasmaExplosion.TNM_PlasmaExplosion;
 import TNM_RecipeBookClasses.TNM_Dosimeter;
 import TNM_RecipeBookClasses.TNM_NuclearLemonade;
@@ -29,6 +32,7 @@ import TNM_RegularNukeExplosion.TNM_BaseCloudHandler;
 import TNM_RegularNukeExplosion.TNM_BurnWaveHandler;
 import TNM_RegularNukeExplosion.TNM_EntityCustomFX;
 import TNM_RegularNukeExplosion.TNM_ExplosionHandler;
+import TNM_RegularNukeExplosion.TNM_HeatWaveHandler;
 import TNM_RegularNukeExplosion.TNM_MHeadHandler;
 import TNM_RegularNukeExplosion.TNM_MHeadHandlerOShell;
 import TNM_RegularNukeExplosion.TNM_ShockwaveHandler;
@@ -54,6 +58,7 @@ public class mod_NukeModMain extends BaseMod {
     }
 
     //block textures
+    /* 
     public static int NukeTexSide = ModLoader.addOverride("/terrain.png", "NukeTex/TNukeSide.png");
     public static int NukeTexTip = ModLoader.addOverride("/terrain.png", "NukeTex/TNukeTip.png");
     public static int FamNuke0 = ModLoader.addOverride("/terrain.png", "NukeTex/FamNukeBottom.png");
@@ -94,12 +99,15 @@ public class mod_NukeModMain extends BaseMod {
     public static int wheattop = ModLoader.addOverride("/terrain.png", "NukeTex/wheatbombtop.png");
     public static int wheatside = ModLoader.addOverride("/terrain.png", "NukeTex/wheatbombside.png");
     public static int wheatbottom = ModLoader.addOverride("/terrain.png", "NukeTex/wheatbombbottom.png");
+    public static int IGrassTop2 = ModLoader.addOverride("/terrain.png", "NukeTex/burntgrass.png");
+    */
 
-
+    /*
     //Item Textures
     public static int Bazookatex = ModLoader.addOverride("/gui/items.png", "NukeTex/familiarweapon.png");
     public static int BazookatexNuke = ModLoader.addOverride("/gui/items.png", "NukeTex/familiarweaponMiniNuke.png");
     public static int BazookatexFamNuke = ModLoader.addOverride("/gui/items.png", "NukeTex/familiarweaponNuke.png");
+    public static int Mininuketex = ModLoader.addOverride("/gui/items.png", "NukeTex/mininuke.png");
     public static int Target = ModLoader.addOverride("/gui/items.png", "NukeTex/STarget.png");
     public static int Bullet = ModLoader.addOverride("/gui/items.png", "NukeTex/SBullet.png");
     public static int Propellant = ModLoader.addOverride("/gui/items.png", "NukeTex/Propellant.png");
@@ -112,7 +120,6 @@ public class mod_NukeModMain extends BaseMod {
     public static int RedcakeTex = ModLoader.addOverride("/gui/items.png", "NukeTex/RedCake.png");
     public static int BerylliumDustTex = ModLoader.addOverride("/gui/items.png", "NukeTex/magnesiumpowder.png");
     public static int BerylliumIngotTex = ModLoader.addOverride("/gui/items.png", "NukeTex/magnesiumingot.png");
-    public static int Mininuketex = ModLoader.addOverride("/gui/items.png", "NukeTex/mininuke.png");
     public static int uraniumtex = ModLoader.addOverride("/gui/items.png", "NukeTex/uraniumingot.png");
     public static int plutoniumtex = ModLoader.addOverride("/gui/items.png", "NukeTex/Plutonium238.png");
     public static int rodtex = ModLoader.addOverride("/gui/items.png", "NukeTex/HeavyMatterRod.png");
@@ -136,158 +143,165 @@ public class mod_NukeModMain extends BaseMod {
     public static int geigertex = ModLoader.addOverride("/gui/items.png", "NukeTex/geigercounter.png");
     public static int dosimetertex = ModLoader.addOverride("/gui/items.png", "NukeTex/dosimetertex.png");
     public static int lemonadetex = ModLoader.addOverride("/gui/items.png", "NukeTex/nuclearlemonade.png");
+    */
+
+
+    
 
     //---------------------------------------------------------------------------------block declarations---------------------------------------------------------------------------------//
     public static Block BlockNuke = new TNM_NukeBlock(getBlockIdFor("NukeTest", 115)
-    , Material.leaves, NukeTexSide, NukeTexTip).setBlockName("NukeTest");
+    , Material.leaves, 23, 18).setBlockName("NukeTest");
 
     public static Block BlockFamNuke = new TNM_FamNuke(getBlockIdFor("NuclearExplosive",116)
-    , Material.leaves, FamNukeSide, FamNuke1, FamNuke0).setStepSound(Block.soundGrassFootstep).setBlockName("Nuclear Explosive");
+    , Material.leaves, 27, 28, 29).setStepSound(Block.soundGrassFootstep).setBlockName("Nuclear Explosive");
 
     public static Block Warhead1 = new TNM_NuclearWarhead(getBlockIdFor("AssemblyModule",117)
-    , Material.leaves, AssemblySideTex, AssemblyTex, AssemblyTex).setHardness(0.4F).setBlockName("Assembly Module");
+    , Material.leaves, 0, 1, 1).setHardness(0.4F).setBlockName("Assembly Module");
 
     public static Block ShattOb = new TNM_Trinitite(getBlockIdFor("ShatteredObsidian",118)
-    , ShatteredOb, false, true,false, 0, Material.ground).setStepSound(Block.soundGlassFootstep).setHardness(0.5F).setBlockName("Shattered Obsidian");
+    , 44, false, true,false, 0, Material.ground, 0).setStepSound(Block.soundGlassFootstep).setHardness(0.5F).setBlockName("Shattered Obsidian");
 
     public static Block Trinitite = new TNM_Trinitite(getBlockIdFor("Trinitite",119)
-    , TriniteTex, true, true, false, 0, Material.ground).setHardness(0.2F).setBlockName("Trinitite");
+    , 43, true, true, false, 0, Material.ground, 1).setHardness(0.2F).setBlockName("Trinitite");
 
     public static Block NukedLog = new TNM_BurntLog(getBlockIdFor("BurntLog",120)
-    , NukedLogSide, NukedLogTop).setBlockName("Burnt Log");
+    , 36, 37).setBlockName("Burnt Log");
 
     public static Block IGrass = new TNM_IrradiatedGrass(getBlockIdFor("DeadGrass",121)
-    , IGrassSide, IGrassTop, IGrassBottom).setBlockName("Irradiated Grass");
+    , 33, 32, 34, 35).setHardness(0.2F).setBlockName("Irradiated Grass");
 
     public static Block NukedPlanks = new TNM_Trinitite(getBlockIdFor("BurntPlanks",122)
-    , NukedPlanksTex, false, true, false, 0, Material.wood).setHardness(0.1F).setBlockName("BurntPlanks");
+    , 38, false, true, false, 0, Material.wood, 0).setHardness(0.1F).setBlockName("BurntPlanks");
     
     public static Block NukeCasing = new TNM_NukeCasing(getBlockIdFor("GunTypeWarheadHousing",123)
-    , Material.leaves, NukeCasingSide, NukeCasingTop).setHardness(0.4F).setBlockName("Gun-Type Warhead Housing");
+    , Material.leaves, 2, 3).setHardness(0.4F).setBlockName("Gun-Type Warhead Housing");
 
     public static Block CentrifugeBlock = new TNM_Centrifuge(getBlockIdFor("Centrifuge", 124)
-    , Material.leaves, CentrifugeSide, CentrifugeTop).setHardness(0.4F).setBlockName("Centrifuge");
+    , Material.leaves, 10, 9).setHardness(0.4F).setBlockName("Centrifuge");
 
     public static Block MiniReactor = new TNM_ReactorMini(getBlockIdFor("MiniReactor",125)
-    , Material.leaves, miniReactorTex, AssemblyTex).setHardness(0.4F).setBlockName("Mini Reactor");
+    , Material.leaves, 13, 1).setHardness(0.4F).setBlockName("Mini Reactor");
 
     public static Block heatPipe = new TNM_HeatPipe(getBlockIdFor("HeatPipe",126)
-    , Material.leaves, pipetex).setHardness(0.1F).setStepSound(Block.soundMetalFootstep).setBlockName("Heat Pipe");
+    , Material.leaves, 14).setHardness(0.1F).setStepSound(Block.soundMetalFootstep).setBlockName("Heat Pipe");
 
     public static Block AssemblyTable = new TNM_Assembler(getBlockIdFor("AssemblyTable", 127)
-    , AssemblerTexSide1, AssemblerTexSide2, AssemblerTexSide3, AssemblerTexTop, AssemblyTex)
+    , 6, 7, 8, 5, 1)
     .setHardness(0.4F).setStepSound(Block.soundMetalFootstep).setBlockName("Assembly Table");
 
     public static Block PieBomb = new TNM_PieBomb(getBlockIdFor("Pie",128)
-    , piebombside, piebombtop, piebombbottom).setHardness(0.4F).setStepSound(Block.soundClothFootstep).setBlockName("Pie");
+    , 20, 19, 21).setHardness(0.4F).setStepSound(Block.soundClothFootstep).setBlockName("Pie");
 
     public static Block Antenna = new TNM_Antenna(getBlockIdFor("DetonationAntenna", 129)
-    , antennaside, antennatip).setStepSound(Block.soundMetalFootstep).setBlockName("Detonation Antenna");
+    , 11, 12).setStepSound(Block.soundMetalFootstep).setBlockName("Detonation Antenna");
 
-    public static Block PulverizedStone = new TNM_Trinitite(getBlockIdFor("PulverizedStone", 130), pulverizedstonetex, true, false, false, 0, Material.ground)
+    public static Block PulverizedStone = new TNM_Trinitite(getBlockIdFor("PulverizedStone", 130), 39, true, false, false, 0, Material.ground, 2)
     .setHardness(1F).setBlockName("Pulverized Stone");
     
-    public static Block ScorchedStone = new TNM_Trinitite(getBlockIdFor("ScorchedStone", 131), scorchedstonetex, false, false, false, 0, Material.rock)
+    public static Block ScorchedStone = new TNM_Trinitite(getBlockIdFor("ScorchedStone", 131), 40, false, false, false, 0, Material.rock, 0)
     .setHardness(1F).setBlockName("Scorched Stone");
 
-    public static Block NukeDiamonds = new TNM_Trinitite(getBlockIdFor("NukeDiamonds", 132), nukediamondstex, false, false, true, Item.diamond.shiftedIndex, Material.rock)
+    public static Block NukeDiamonds = new TNM_Trinitite(getBlockIdFor("NukeDiamonds", 132), 41, false, false, true, Item.diamond.shiftedIndex, Material.rock, 0)
     .setHardness(1F).setBlockName("Nuke Diamonds");
 
-    public static Block NukeDirt = new TNM_Trinitite(getBlockIdFor("DriedDirt", 133), nukedirttex, false, false, false, 0, Material.ground)
-    .setHardness(0.1F).setStepSound(Block.soundGravelFootstep).setBlockName("Dried Dirt");
+    public static Block NukeDirt = new TNM_Trinitite(getBlockIdFor("DriedDirt", 133), 34, false, false, false, 0, Material.ground, 0)
+    .setHardness(0.2F).setStepSound(Block.soundGravelFootstep).setBlockName("Dried Dirt");
 
-    public static Block SlagBlock = new TNM_Trinitite(getBlockIdFor("Slag", 134), slagtex, false, false, false, 0, Material.iron)
+    public static Block SlagBlock = new TNM_Trinitite(getBlockIdFor("Slag", 134), 42, false, false, false, 0, Material.iron, 0)
     .setHardness(1F).setStepSound(Block.soundGravelFootstep).setBlockName("Slag");
 
-    public static Block NuclearWaste = new TNM_NuclearWaste(getBlockIdFor("NuclearWaste", 135), wastetex, false).setHardness(0.1F).setBlockName("Nuclear Waste");
+    public static Block NuclearWaste = new TNM_NuclearWaste(getBlockIdFor("NuclearWaste", 135), 45, false).setHardness(0.1F).setBlockName("Nuclear Waste");
 
     public static Block WheatNuke = new TNM_WheatNuke(getBlockIdFor("WTDOUNuclearBomb", 136)
-    , Material.leaves, wheatside, wheattop, wheatbottom).setBlockName("WTDOTU Nuclear Bomb");
+    , Material.leaves, 24, 25, 26).setBlockName("WTDOTU Nuclear Bomb");
 
-    public static Block Fallout = new TNM_NuclearWaste(getBlockIdFor("Fallout", 137), 0, true).setStepSound(Block.soundSandFootstep)
+    public static Block Fallout = new TNM_NuclearWaste(getBlockIdFor("Fallout", 137), 46, true).setStepSound(Block.soundSandFootstep)
     .setHardness(0.1F).setBlockName("Fallout");
 
     //---------------------------------------------------------------------------------Item declarations---------------------------------------------------------------------------------//
     public static Item Bazooka = new TNM_Bazooka(getItemIdFor("FamiliarWeapon",109)
-    ).setIconIndex(Bazookatex).setItemName("Familiar Weapon");
+    ).setIconIndex(0).setItemName("Familiar Weapon");
 
-    public static Item NukeTarget = new Item(getItemIdFor("NuclearTarget",110)
-    ).setIconIndex(Target).setMaxStackSize(1).setItemName("Nuclear Target");
+    public static Item NukeTarget = new TNM_Item(getItemIdFor("NuclearTarget",110)
+    ).setIconIndex(3).setMaxStackSize(1).setItemName("Nuclear Target");
     
-    public static Item NukeBullet = new Item(getItemIdFor("EnrichedBullet",111)
-    ).setIconIndex(Bullet).setMaxStackSize(1).setItemName("Enriched Bullet");
+    public static Item NukeBullet = new TNM_Item(getItemIdFor("EnrichedBullet",111)
+    ).setIconIndex(4).setMaxStackSize(1).setItemName("Enriched Bullet");
     
-    public static Item NPropellant = new Item(getItemIdFor("Propellant",112)
-    ).setIconIndex(Propellant).setMaxStackSize(1).setItemName("Propellant");
+    public static Item NPropellant = new TNM_Item(getItemIdFor("Propellant",112)
+    ).setIconIndex(5).setMaxStackSize(1).setItemName("Propellant");
 
     public static Item Screwdriver = new TNM_Screwdriver(getItemIdFor("Screwdriver",114)
-    ).setIconIndex(ScrewdriverTex).setMaxStackSize(1).setItemName("Screwdriver");
+    ).setIconIndex(6).setMaxStackSize(1).setItemName("Screwdriver");
 
     public static Item EmptyFlask = new TNM_Flask(getItemIdFor("EmptyFlask",115)
-    , false).setIconIndex(FlaskE).setItemName("Empty Flask");
+    , false).setIconIndex(7).setItemName("Empty Flask");
 
     public static Item FlaskWater = new TNM_Flask(getItemIdFor("LavaFlask",116)
-    , true).setIconIndex(FlaskW).setItemName("Water Flask");
+    , true).setIconIndex(8).setItemName("Water Flask");
 
     public static Item FlaskLava = new TNM_Flask(getItemIdFor("WaterFlask",117)
-    , true).setIconIndex(FlaskL).setItemName("Lava Flask");
+    , true).setIconIndex(9).setItemName("Lava Flask");
 
     public static Item FlaskNuclearWaste = new TNM_Fuel(getItemIdFor("ReclaimedNuclearMateria",118)
-    ,100).setIconIndex(FlaskN).setItemName("Reclaimed Nuclear Material");
+    ,100).setIconIndex(10).setItemName("Reclaimed Nuclear Material");
 
-    public static Item FlaskDeuterium = new Item(getItemIdFor("DeuteriumFlask",119)
-    ).setIconIndex(FlaskD).setItemName("Deuterium Flask");
+    public static Item FlaskDeuterium = new TNM_Item(getItemIdFor("DeuteriumFlask",119)
+    ).setIconIndex(11).setItemName("Deuterium Flask");
 
-    public static Item EnrichedRedstone = new Item(getItemIdFor("EnrichedRedstonePellet",120)
-    ).setIconIndex(ERedstoneTex).setItemName("Enriched Redstone Pellet");
+    public static Item EnrichedRedstone = new TNM_Item(getItemIdFor("EnrichedRedstonePellet",120)
+    ).setIconIndex(12).setItemName("Enriched Redstone Pellet");
 
-    public static Item RedCake = new Item(getItemIdFor("RedCake",121)
-    ).setIconIndex(RedcakeTex).setItemName("Red Cake");
+    public static Item RedCake = new TNM_Item(getItemIdFor("RedCake",121)
+    ).setIconIndex(13).setItemName("Red Cake");
 
-    public static Item BerylliumDust = new Item(getItemIdFor("BerylDust",122)).setIconIndex(BerylliumDustTex).setItemName("Beryl Dust");
+    public static Item BerylliumDust = new TNM_Item(getItemIdFor("BerylDust",122)).setIconIndex(14).setItemName("Beryl Dust");
     
-    public static Item BerylliumIngot = new Item(getItemIdFor("BerylliumIngot",123)
-    ).setIconIndex(BerylliumIngotTex).setItemName("Beryllium Ingot");
+    public static Item BerylliumIngot = new TNM_Item(getItemIdFor("BerylliumIngot",123)
+    ).setIconIndex(15).setItemName("Beryllium Ingot");
 
-    public static Item MiniNuke = new Item(getItemIdFor("MiniNuke",124)
-    ).setIconIndex(Mininuketex).setItemName("Mini Nuke");
+    public static Item MiniNuke = new TNM_Item(getItemIdFor("MiniNuke",124)
+    ).setIconIndex(17).setItemName("Mini Nuke");
 
-    public static Item Uranium = new Item(getItemIdFor("UraniumIngot",125)
-    ).setIconIndex(uraniumtex).setItemName("Exotic Uranium Ingot");
+    public static Item Uranium = new TNM_Item(getItemIdFor("UraniumIngot",125)
+    ).setIconIndex(18).setItemName("Exotic Uranium Ingot");
 
-    public static Item Plutonium = new Item(getItemIdFor("Plutonium238Pellet",126)
-    ).setIconIndex(plutoniumtex).setItemName("Plutonium 238 Pellet");
+    public static Item Plutonium = new TNM_Item(getItemIdFor("Plutonium238Pellet",126)
+    ).setIconIndex(19).setItemName("Plutonium 238 Pellet");
 
-    public static Item HeavyRod = new Item(getItemIdFor("UraniumRod",127)
-    ).setIconIndex(rodtex).setItemName("Exotic Uranium Rod");
+    public static Item HeavyRod = new TNM_Item(getItemIdFor("UraniumRod",127)
+    ).setIconIndex(20).setItemName("Exotic Uranium Rod");
 
-    public static Item SideShowBP = new Item(getItemIdFor("NuclearSideshowBlueprint",128)
-    ).setIconIndex(Sideshowtex).setItemName("Nuclear Sideshow Blueprint");
+    public static Item SideShowBP = new TNM_Item(getItemIdFor("NuclearSideshowBlueprint",128)
+    ).setIconIndex(21).setItemName("Nuclear Sideshow Blueprint");
 
-    public static Item Pie = (new ItemReed(getItemIdFor("Pie",129)
-    , PieBomb)).setMaxStackSize(1).setIconIndex(piebombtex).setItemName("Pie");
+    public static Item Pie = (new TNM_PieItem(getItemIdFor("Pie",129)
+    , PieBomb)).setMaxStackSize(1).setIconIndex(22).setItemName("Pie");
 
-    public static Item Berylliumplate = new Item(getItemIdFor("BerylliumReflector",130)
-    ).setIconIndex(berylliumplate).setItemName("Beryllium Reflector");
+    public static Item Berylliumplate = new TNM_Item(getItemIdFor("BerylliumReflector",130)
+    ).setIconIndex(16).setItemName("Beryllium Reflector");
 
-    public static Item Nukebarrel = new Item(getItemIdFor("GunTypeBarrel",131)
-    ).setIconIndex(nukebarrel).setItemName("Gun-Type Barrel");
+    public static Item Nukebarrel = new TNM_Item(getItemIdFor("GunTypeBarrel",131)
+    ).setIconIndex(24).setItemName("Gun-Type Barrel");
 
     public static Item detonator = new TNM_Detonator(getItemIdFor("detonator",132)
-    ).setIconIndex(detonatortex).setItemName("detonator");
+    ).setIconIndex(23).setItemName("detonator");
 
-    public static Item latex = new Item(getItemIdFor("Rubber",137)
-    ).setIconIndex(latextex).setItemName("Rubber");
+    public static Item latex = new TNM_Item(getItemIdFor("Rubber",137)
+    ).setIconIndex(25).setItemName("Rubber");
 
-    public static Item rawrubber = new Item(getItemIdFor("RawRubber",138)
-    ).setIconIndex(rubbertex).setItemName("Raw Rubber");
+    public static Item rawrubber = new TNM_Item(getItemIdFor("RawRubber",138)
+    ).setIconIndex(26).setItemName("Raw Rubber");
 
-    public static Item HeatPipeItem = (new ItemReed(getItemIdFor("HeatPipeItem",141)
-    , heatPipe)).setIconIndex(heatpipeitemtex).setItemName("Heat Pipe");
+    public static Item HeatPipeItem = (new TNM_ItemReed(getItemIdFor("HeatPipeItem",141)
+    , heatPipe)).setIconIndex(27).setItemName("Heat Pipe");
 
-    public static Item RecipeBook = new TNM_RecipeBookItem(getItemIdFor("RecipeBook",142)).setIconIndex(recipebooktex).setItemName("Recipe Book");
+    public static Item RecipeBook = new TNM_RecipeBookItem(getItemIdFor("RecipeBook",142)).setIconIndex(28).setItemName("Recipe Book");
 
-    public static Item geigercounter = new Item(getItemIdFor("GeigerCounter",150)).setMaxStackSize(1).setIconIndex(geigertex).setItemName("Geiger Counter");
+    public static Item geigercounter = new TNM_Item(getItemIdFor("GeigerCounter",150)).setMaxStackSize(1).setIconIndex(29).setItemName("Geiger Counter");
+    
+    public static Item DebugDesignator = new TNM_Designator(getItemIdFor("Strike Designator",153))
+    .setMaxStackSize(1).setIconIndex(38).setItemName("Strike Designator");
 
     //nonstatic items
     public Item DosimeterItem; //id 151
@@ -297,28 +311,28 @@ public class mod_NukeModMain extends BaseMod {
     //---------------------------------------------------------------------------------armor declarations---------------------------------------------------------------------------------//
 
     public static final Item HazmatHelmet = new TNM_HazmatArmor(getItemIdFor("HazmatSuitHelmet",133)
-    , 0, ModLoader.AddArmor("hazmatsuit"), 0).setMaxDamage(600).setIconIndex(hazmathelm)
+    , 0, ModLoader.AddArmor("hazmatsuit"), 0).setMaxDamage(600).setIconIndex(32)
     .setItemName("Hazmat Suit Helmet");
 
     public static final Item HazmatChest  = new TNM_HazmatArmor(getItemIdFor("HazmatSuitJacket",134)
-    , 0, ModLoader.AddArmor("hazmatsuit"), 1).setMaxDamage(1000).setIconIndex(hazmatchest)
+    , 0, ModLoader.AddArmor("hazmatsuit"), 1).setMaxDamage(1000).setIconIndex(33)
     .setItemName("Hazmat Suit Jacket");
 
     public static final Item HazmatLegs   = new TNM_HazmatArmor(getItemIdFor("HazmatSuitPants",135)
-    , 0, ModLoader.AddArmor("hazmatsuit"), 2).setMaxDamage(1000).setIconIndex(hazmatpants)
+    , 0, ModLoader.AddArmor("hazmatsuit"), 2).setMaxDamage(1000).setIconIndex(34)
     .setItemName("Hazmat Suit Pants");
 
     public static final Item HazmatBoots  = new TNM_HazmatArmor(getItemIdFor("HazmatSuitBoots",136)
-    , 0, ModLoader.AddArmor("hazmatsuit"), 3).setMaxDamage(1000).setIconIndex(hazmatboots)
+    , 0, ModLoader.AddArmor("hazmatsuit"), 3).setMaxDamage(1000).setIconIndex(35)
     .setItemName("Hazmat Suit Boots");
 
     //---------------------------------------------------------------------------------repair Item declarations---------------------------------------------------------------------------------//
 
     public static Item RepairKit = new TNM_RepairItem(getItemIdFor("HazmatRepairKit",139)
-    , false, 100).setMaxStackSize(1).setIconIndex(repairkittex).setItemName("Hazmat Repair Kit");
+    , false, 100).setMaxStackSize(1).setIconIndex(36).setItemName("Hazmat Repair Kit");
 
     public static Item Filter = new TNM_RepairItem(getItemIdFor("MaskFilter",140)
-    , true, 1).setMaxStackSize(4).setIconIndex(filtertex).setItemName("Mask Filter");
+    , true, 1).setMaxStackSize(4).setIconIndex(37).setItemName("Mask Filter");
 
     //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------//
 
@@ -332,9 +346,14 @@ public class mod_NukeModMain extends BaseMod {
     public static int RenderHeatPipeid;
 
 
+    
 
     public mod_NukeModMain(){
         this.radiationManager = new TNM_RadiationManager();
+
+        //atlas preload
+        MinecraftForgeClient.preloadTexture("/NukeTex/terrain.png");
+        MinecraftForgeClient.preloadTexture("/NukeTex/items.png");
 
         //Harvest Level
         MinecraftForge.setBlockHarvestLevel(NukeDiamonds, "pickaxe", 2);
@@ -351,10 +370,10 @@ public class mod_NukeModMain extends BaseMod {
         RenderHeatPipeid = ModLoader.getUniqueBlockModelID(this, true);
 
         //nonstatic items
-        DosimeterItem = new TNM_Dosimeter(getItemIdFor("Dosimeter",151), this.radiationManager).setIconIndex(dosimetertex).setItemName("Dosimeter");
+        DosimeterItem = new TNM_Dosimeter(getItemIdFor("Dosimeter",151), this.radiationManager).setIconIndex(30).setItemName("Dosimeter");
 
         //radiation test item
-        NuclearLemonade = new TNM_NuclearLemonade(getItemIdFor("NuclearLemonade",152), this.radiationManager).setIconIndex(lemonadetex).setItemName("Nuclear Lemonade");
+        NuclearLemonade = new TNM_NuclearLemonade(getItemIdFor("NuclearLemonade",152), this.radiationManager).setIconIndex(31).setItemName("Nuclear Lemonade");
 
         //block registry
         ModLoader.RegisterBlock(BlockNuke);
@@ -429,7 +448,7 @@ public class mod_NukeModMain extends BaseMod {
         ModLoader.AddName(Pie, "Pie");
         ModLoader.AddName(SideShowBP, "Nuclear Sideshow Blueprint");
         ModLoader.AddName(Berylliumplate, "Beryllium Reflector");
-        ModLoader.AddName(Nukebarrel, "Gun-Tye Barrel");
+        ModLoader.AddName(Nukebarrel, "Gun-Type Barrel");
         ModLoader.AddName(rawrubber, "Raw Rubber");
         ModLoader.AddName(latex, "Rubber");
         ModLoader.AddName(RepairKit, "Hazmat Repair Kit");
@@ -440,6 +459,7 @@ public class mod_NukeModMain extends BaseMod {
         ModLoader.AddName(geigercounter, "Geiger Counter");
         ModLoader.AddName(DosimeterItem, "Dosimeter");
         ModLoader.AddName(NuclearLemonade, "Nuclear Lemonade");
+        ModLoader.AddName(DebugDesignator, "Strike Designator");
         
 
         //Armor Name Registry
@@ -462,11 +482,15 @@ public class mod_NukeModMain extends BaseMod {
         ModLoader.RegisterEntityID(TNM_MiniNukeHandler.class, "MiniNuke", ModLoader.getUniqueEntityId());
         ModLoader.RegisterEntityID(TNM_MiniNukeMushroomCloud.class, "MiniNukeMushroomCloud", ModLoader.getUniqueEntityId());
         ModLoader.RegisterEntityID(TNM_MininukeEntity.class, "Mininuke", ModLoader.getUniqueEntityId());
-        ModLoader.RegisterEntityID(TNM_BakerExplosion.class, "Baker", ModLoader.getUniqueEntityId());
-        ModLoader.RegisterEntityID(TNM_BakerMushroomCloud.class, "BakerMushroom", ModLoader.getUniqueEntityId());
+        ModLoader.RegisterEntityID(TNM_BakerExplosion.class, "BakerExplosion", ModLoader.getUniqueEntityId());
+        ModLoader.RegisterEntityID(TNM_PieEntity.class, "Pie", ModLoader.getUniqueEntityId());
         ModLoader.RegisterEntityID(TNM_WheatNukePrimed.class, "WheatNukePrimed", ModLoader.getUniqueEntityId());
         ModLoader.RegisterEntityID(TNM_FalloutWeather.class, "FalloutWeather", ModLoader.getUniqueEntityId()); //WORK IN PROGRESS
         ModLoader.RegisterEntityID(TNM_EntityCustomFX.class, "EntityCustomFX", ModLoader.getUniqueEntityId());
+        ModLoader.RegisterEntityID(TNM_HeatWaveHandler.class, "Heatwave", ModLoader.getUniqueEntityId());
+        ModLoader.RegisterEntityID(TNM_EntityFallingSand.class, "TNMFallingSand", ModLoader.getUniqueEntityId());
+        ModLoader.RegisterEntityID(TNM_BakerCloud.class, "BakerCloud", ModLoader.getUniqueEntityId());
+        ModLoader.RegisterEntityID(TNM_BetterFamNukeExplosion.class, "BetterFamNukeExplosion", ModLoader.getUniqueEntityId());
 
         //TileEntity registry
         ModLoader.RegisterTileEntity(TNM_TileEntityWarhead.class, "TileEntityWarhead");
@@ -768,6 +792,18 @@ public class mod_NukeModMain extends BaseMod {
             'R', Berylliumplate, 'T', Block.torchRedstoneActive,
             'I', Item.ingotIron, 'D', Item.redstone
         );
+        TNM_AssemblyRecipes.getInstance().addRecipe(
+            new ItemStack(DosimeterItem),
+            null,
+            false,
+            new String[]{
+                "RGR",
+                "RTR",
+                "RIR"
+            },
+            'R', Berylliumplate, 'T', Block.torchRedstoneActive,
+            'I', Item.ingotIron, 'G', Block.glass
+        );
 
 
 
@@ -878,6 +914,7 @@ public class mod_NukeModMain extends BaseMod {
                         //player radiation
                         if (living instanceof EntityPlayer) {
                             EntityPlayer p = (EntityPlayer) living;
+                            int radlevel = ((TNM_Trinitite)block).radiationLevel;
                     
                             ItemStack[] armor = p.inventory.armorInventory;
                             boolean fullHazmat =
@@ -895,22 +932,39 @@ public class mod_NukeModMain extends BaseMod {
                             }
                     
                             ItemStack helmet = armor[3];
-                            int roll = rand.nextInt(50);
+                            int roll = rand.nextInt(20);
+                            int dangerroll = rand.nextInt(5);
+                            boolean helmetIntact = fullHazmat && helmet.getItemDamage() < helmet.getMaxDamage() - 1;
 
                             //block radiation
-                            if (fullHazmat && helmet != null) {
-                                int max = helmet.getMaxDamage();
-                                if (helmet.getItemDamage() < max - 1 && roll > 20) {
+                            if (helmetIntact) {
+                                if (roll == 1){
                                     helmet.damageItem(1, p);
-                                    if (hasGeiger) TNM_SoundHelper.playGlobalSound("geiger2.wav", 0.6F, false);
-                                } else if (roll > 20){
-                                    helmet.setItemDamage(max - 1);
-                                    radiationManager.setRadiationLevel(p, current + 0.1);
-                                    if (hasGeiger) TNM_SoundHelper.playGlobalSound("geiger3.wav", 0.6F, false);
                                 }
-                            } else if (roll > 20){
-                                radiationManager.setRadiationLevel(p, current + 0.1);
-                                if (hasGeiger) TNM_SoundHelper.playGlobalSound("geiger3.wav", 0.6F, false);
+                            } else if (dangerroll == 1){
+                                switch (radlevel){
+                                    case 1: radiationManager.setRadiationLevel(p, current + 0.1);
+                                    break;
+                                    case 2: radiationManager.setRadiationLevel(p, current + 0.5);
+                                    break;
+                                    case 3: radiationManager.setRadiationLevel(p, current + 1);
+                                    break;
+                                }
+                            }
+
+
+                            //geiger counter clicking
+                            if (hasGeiger){
+                                if (radlevel == 1){
+                                    TNM_SoundHelper.playGlobalSound("geiger2.wav", 0.6F, false);
+                                } else if (radlevel == 2){
+                                    TNM_SoundHelper.playGlobalSound("geiger3.wav", 0.6F, false);
+                                } else if (radlevel == 3){
+                                    TNM_SoundHelper.playGlobalSound("geiger3.wav", 0.6F, false);
+                                    TNM_SoundHelper.playGlobalSound("geiger2.wav", 0.6F, false);
+                                } else {
+                                    TNM_SoundHelper.playGlobalSound("geiger3.wav", 0.6F, false);
+                                }
                             }
 
                         } else {
@@ -918,7 +972,9 @@ public class mod_NukeModMain extends BaseMod {
                             //this is where mob mutation would be handled
                             //living.attackEntityFrom(null, 1);
                         }
+                        
                     }
+
                 }
 
                 if (living instanceof EntityPlayer) {
@@ -954,8 +1010,8 @@ public class mod_NukeModMain extends BaseMod {
 
                 
                 //dosage decay
-                if (mc.theWorld.getWorldTime() % 500 == 0) {
-                    if (current > 0 && rand.nextInt(10) == 1){
+                if (mc.theWorld.getWorldTime() % 77 == 0) {
+                    if (current > 0 && rand.nextInt(5) == 1){
                         this.radiationManager.setRadiationLevel(living, current - 0.1);
                     }
                     if (current < 0){
@@ -968,9 +1024,12 @@ public class mod_NukeModMain extends BaseMod {
         // lethal radiation trigger
         for (EntityPlayer p : toKill) {
             p.health = 1;
-            p.attackEntityFrom(null, 10);
-            radiationManager.clear(p); // safe now, not inside iterator
-            System.out.println("Radiation cleared for " + p.username);
+            p.attackEntityFrom(null, 1);
+        }
+
+        //clear radiation when dead
+        if (player.health <= 0){
+            radiationManager.clear(player);
         }
 
         //saving and loading radiation values
@@ -1016,6 +1075,9 @@ public class mod_NukeModMain extends BaseMod {
         if (Type.equals("Burn")){
             new TNM_BurnLoosen(world, x, y, z);
         }
+        if (Type.equals("Fire")){
+            new TNM_FireFire(world, x, y, z);
+        }
     }
     
 
@@ -1028,15 +1090,15 @@ public class mod_NukeModMain extends BaseMod {
         EntityFX fx = null;
         
         if (name.equals("Flash")) {
-            fx = new TNM_SmokeSystem(world, 200.0D, Flash, x, y, z, vx, vy, vz, grav, R, G, B, brightness, scale, isFullbright, age, EnableScaleAging, EnableColorAging, TRed, TGreen, TBlue, TScale,DragisOn);
+            fx = new TNM_SmokeSystem(world, 500.0D, Flash, x, y, z, vx, vy, vz, grav, R, G, B, brightness, scale, isFullbright, age, EnableScaleAging, EnableColorAging, TRed, TGreen, TBlue, TScale,DragisOn);
         }
 
         if (name.equals("Smoke")) {
-            fx = new TNM_SmokeSystem(world, 200.0D ,Smoke, x, y, z, vx, vy, vz, grav, R, G, B, brightness, scale, isFullbright, age, EnableScaleAging, EnableColorAging, TRed, TGreen, TBlue, TScale,DragisOn);
+            fx = new TNM_SmokeSystem(world, 500.0D ,Smoke, x, y, z, vx, vy, vz, grav, R, G, B, brightness, scale, isFullbright, age, EnableScaleAging, EnableColorAging, TRed, TGreen, TBlue, TScale,DragisOn);
         }
 
         if (name.equals("Smokepuff")) {
-            fx = new TNM_SmokeSystem(world, 200.0D ,Smokepuff, x, y, z, vx, vy, vz, grav, R, G, B, brightness, scale, isFullbright, age, EnableScaleAging, EnableColorAging, TRed, TGreen, TBlue, TScale,DragisOn);
+            fx = new TNM_SmokeSystem(world, 500.0D ,Smokepuff, x, y, z, vx, vy, vz, grav, R, G, B, brightness, scale, isFullbright, age, EnableScaleAging, EnableColorAging, TRed, TGreen, TBlue, TScale,DragisOn);
         }
 
 
@@ -1072,6 +1134,7 @@ public class mod_NukeModMain extends BaseMod {
         double x, double y, double z, float size, boolean flaming, int flameblock, boolean damage) {
         new TNM_ClassicalNuke(world, exploder, x, y, z, size, flaming, flameblock, damage);
     }
+
     
 
     @Override
@@ -1086,15 +1149,20 @@ public class mod_NukeModMain extends BaseMod {
         map.put(TNM_MHeadHandler.class, new TNM_RenderInvisible());
         map.put(TNM_MHeadHandlerOShell.class, new TNM_RenderInvisible());
         map.put(TNM_BurnWaveHandler.class, new TNM_RenderInvisible());
+        map.put(TNM_HeatWaveHandler.class, new TNM_RenderInvisible());
         map.put(TNM_PlasmaExplosion.class, new TNM_RenderInvisible());
         map.put(TNM_MiniNukeHandler.class, new TNM_RenderInvisible());
         map.put(TNM_MiniNukeMushroomCloud.class, new TNM_RenderInvisible());
-        map.put(TNM_MininukeEntity.class, new RenderSnowball(Mininuketex));
-        map.put(TNM_BakerMushroomCloud.class, new TNM_RenderInvisible());
+        map.put(TNM_MininukeEntity.class, new TNM_RenderSnowball(17));
+        map.put(TNM_PieEntity.class, new TNM_RenderSnowball(22));
         map.put(TNM_BakerExplosion.class, new TNM_RenderInvisible());
         map.put(TNM_WheatNukePrimed.class, new TNM_RenderWheatNuke());
         map.put(TNM_FalloutWeather.class, new TNM_RenderInvisible());
         map.put(TNM_EntityCustomFX.class, new TNM_RenderCustomParticle());
+        map.put(TNM_EntityFallingSand.class, new TNM_RenderFallingSand());
+        map.put(TNM_EntityFallingBomb.class, new TNM_RenderFallingBomb());
+        map.put(TNM_BakerCloud.class, new TNM_RenderInvisible());
+        map.put(TNM_BetterFamNukeExplosion.class, new TNM_RenderInvisible());
     }
 
     public static int getBlockIdFor(String key, int defaultID) {
@@ -1121,10 +1189,6 @@ public class mod_NukeModMain extends BaseMod {
     
     
     public String Version() {
-        return "TNM's Nuke Mod: PUBLIC BETA 0.5";
+        return "TNM's Nuke Mod: PUBLIC BETA 0.8";
     }
 }
-
-/*
-
-*/

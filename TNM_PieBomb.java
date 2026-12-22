@@ -62,7 +62,7 @@ public class TNM_PieBomb extends Block implements ITextureProvider{
 	}
 
 	public void Explode(World world, int x, int y, int z){
-		TNM_BakerExplosion entity = new TNM_BakerExplosion(world, x, y, z);
+		TNM_BakerExplosion entity = new TNM_BakerExplosion(world, x, y, z, 100);
 		world.entityJoinedWorld(entity);
 		world.setBlock(x, y, z, 0);
 	}

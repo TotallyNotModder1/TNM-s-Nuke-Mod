@@ -24,9 +24,9 @@ public class TNM_ExplosionHandler extends Entity{
 
     @Override
     public void onUpdate() {
-        double py = worldObj.getHeightValue((int)this.posX, (int)this.posZ);;
-        TNM_BaseCloudHandler basecloud1 = new TNM_BaseCloudHandler(worldObj, this.posX, this.posY, this.posZ, true, 65);
-        TNM_BaseCloudHandler basecloud2 = new TNM_BaseCloudHandler(worldObj, this.posX, this.posY, this.posZ, false, 65);
+        double py = worldObj.getHeightValue((int)this.posX, (int)this.posZ);
+        TNM_BaseCloudHandler basecloud1 = new TNM_BaseCloudHandler(worldObj, this.posX, this.posY, this.posZ, true, 65, 2000);
+        TNM_BaseCloudHandler basecloud2 = new TNM_BaseCloudHandler(worldObj, this.posX, this.posY, this.posZ, false, 65, 2000);
         TNM_ShockwaveHandler Shockwave = new TNM_ShockwaveHandler(worldObj, this.posX, this.posY, this.posZ, 200, false);
         TNM_MHeadHandler MushroomHead = new TNM_MHeadHandler(worldObj, this.posX, this.posY, this.posZ, 1);
         TNM_MHeadHandlerOShell MushroomHeadShell = new TNM_MHeadHandlerOShell(worldObj, this.posX, this.posY, this.posZ, 1, true);
@@ -48,6 +48,7 @@ public class TNM_ExplosionHandler extends Entity{
             if (tickCounter == 2) {
                 mod_NukeModMain.triggerNukeBlastStep1(worldObj, (int)Math.floor(this.posX), (int)Math.floor(this.posY), (int)Math.floor(this.posZ));
                 worldObj.entityJoinedWorld(effect);
+                worldObj.entityJoinedWorld(Heatwave);
             }
             if (tickCounter == 20){
                 worldObj.entityJoinedWorld(basecloud1);

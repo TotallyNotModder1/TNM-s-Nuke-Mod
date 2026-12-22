@@ -7,6 +7,7 @@ import net.minecraft.src.World;
 
 import java.util.List;
 
+import TNM_RegularNukeExplosion.TNM_EntityCustomFX;
 import TNM_RegularNukeExplosion.TNM_StemHandler;
 import net.minecraft.src.AxisAlignedBB;
 import net.minecraft.src.Block;
@@ -49,14 +50,15 @@ public class TNM_BetterFamNukeExplosion extends Entity {
     @Override
     public void onUpdate() {
         super.onUpdate();
-        TNM_FamNukeMushroomCloud MushroomHead = new TNM_FamNukeMushroomCloud(worldObj, this.posX, this.posY - 50, this.posZ);
-        TNM_StemHandler Stem = new TNM_StemHandler(worldObj, this.posX, this.posY - 50, this.posZ, 1, true);
         // Expand every 2 ticks
         if (ticksExisted % 1 != 0) return;
+        
+        TNM_EntityCustomFX effect = new TNM_EntityCustomFX(worldObj, posX, posY, posZ,
+        0, 0.0D, 0, 90, 0, 100, 25, 800);
 
         currentRadius++;
         if (currentRadius > setradius) {
-            worldObj.entityJoinedWorld(Stem);
+            worldObj.entityJoinedWorld(effect);
             setEntityDead();
             return;
         }
@@ -86,6 +88,7 @@ public class TNM_BetterFamNukeExplosion extends Entity {
             }
         }
 
+        // --- Shell 2: fuzz ---
         for (int dx = -R; dx <= R; dx++) {
             for (int dy = -R; dy <= R; dy++) {
                 for (int dz = -R; dz <= R; dz++) {
@@ -108,9 +111,6 @@ public class TNM_BetterFamNukeExplosion extends Entity {
             }
         }
 
-        if (this.ticksExisted == 1){
-            worldObj.entityJoinedWorld(MushroomHead);
-        }
         if (this.ticksExisted > 1 && this.ticksExisted < 20){
             worldObj.playSoundEffect(posX, posY, posZ, "ambient.weather.thunder", 200.0F, 0.05F + rand.nextFloat() * 0.2F);
         }
